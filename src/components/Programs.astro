@@ -33,9 +33,9 @@ import { programData } from '../data.js'
 
 <script>
 	const cardsContainer = document.getElementById('cardsContainer')
-	const searchInput = document.getElementById('search') as HTMLInputElement
+	const searchInput = document.getElementById('search') as HTMLInputElement | null
 
-	searchInput.addEventListener('input', () => {
+	searchInput?.addEventListener('input', () => {
 		const filter = searchInput.value.toLowerCase()
 		const cards = cardsContainer?.getElementsByTagName('card') as HTMLCollectionOf<Element>
 		Array.from(cards).forEach(card => {

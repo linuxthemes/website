@@ -14,17 +14,39 @@ type Program = {
 
 const { program } = Astro.props as { program: Program }
 
+const RAW_BASE = 'https://raw.githubusercontent.com/linuxthemes/base/refs/heads/base'
+const FALLBACK_FILE = 'CONTRIBUTING.md'
+
+async function fetchText(url: string) {
+	try {
+		const response = await fetch(url)
+		return response.ok ? await response.text() : ''
+	} catch {
+		return ''
+	}
+}
+
+function getLang(file: string) {
+	const name = file.split('/').pop() ?? ''
+	if (name === '.bashrc') return 'bash'
+	const ext = name.includes('.') ? (name.split('.').pop() ?? '').toLowerCase() : ''
+	const langs: Record<string, string> = {
+		json: 'json',
+		yml: 'yaml',
+		yaml: 'yaml',
+		md: 'markdown',
+		xml: 'xml',
+		scm: 'scheme',
+		conf: 'ini',
+	}
+	return langs[ext] ?? 'ini'
+}
+
 const contents = await Promise.all(
 	program.files.map(async file => {
-		let response = await fetch(`https://raw.githubusercontent.com/linuxthemes/base/refs/heads/base/${file}`)
-		if (response.status == 404) {
-			response = await fetch(`https://raw.githubusercontent.com/linuxthemes/base/refs/heads/base/CONTRIBUTING.md`)
-		}
-		const data = await response.text()
-		if (data == '') {
-			response = await fetch(`https://raw.githubusercontent.com/linuxthemes/base/refs/heads/base/CONTRIBUTING.md`)
-		}
-		return { file: file, content: data }
+		let content = await fetchText(`${RAW_BASE}/${file}`)
+		if (!content.trim()) content = await fetchText(`${RAW_BASE}/${FALLBACK_FILE}`)
+		return { file, content, lang: getLang(file) }
 	}),
 )
 ---
@@ -36,16 +58,22 @@ const contents = await Promise.all(
 	{
 		contents.map(file => (
 			<div id={file.file} class='tabcontent'>
-				{file.content && <Code code={file.content} lang='js' />}
+				{file.content && <Code code={file.content} lang={file.lang} />}
 			</div>
 		))
 	}
 </filepreview>
 
+<style>
+	.tabcontent {
+		display: none;
+	}
+</style>
+
 <script>
 	function openTab(event: Event, file: string) {
 		Array.from(document.getElementsByClassName('tabcontent')).forEach(element => {
-			(element as HTMLElement).style.display = 'none'
+			;(element as HTMLElement).style.display = 'none'
 		})
 
 		Array.from(document.getElementsByClassName('tablinks')).forEach(element => {
@@ -53,15 +81,15 @@ const contents = await Promise.all(
 		})
 
 		const content = document.getElementById(file)
-		if (content) content.style.display = 'block';
-        (event.currentTarget as HTMLButtonElement).classList.add('active')
+		if (content) content.style.display = 'block'
+		;(event.currentTarget as HTMLButtonElement).classList.add('active')
 	}
 
 	Array.from(document.getElementsByClassName('tablinks')).forEach(element => {
 		element.addEventListener('click', event => {
-			openTab(event, element.textContent)
+			openTab(event, element.textContent ?? '')
 		})
-	});
-    
-	(document.querySelector('.tablinks') as HTMLButtonElement).click()
+	})
+
+	document.querySelector('.tablinks')?.click()
 </script>

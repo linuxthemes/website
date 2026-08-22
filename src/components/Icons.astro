@@ -27,9 +27,9 @@ import { iconData } from '../data'
 
 <script>
 	const iconsContainer = document.getElementById('iconsContainer')
-	const searchInput = document.getElementById('search') as HTMLInputElement
+	const searchInput = document.getElementById('search') as HTMLInputElement | null
 
-	searchInput.addEventListener('input', () => {
+	searchInput?.addEventListener('input', () => {
 		const filter = searchInput.value.toLowerCase()
 		const icons = iconsContainer?.getElementsByClassName('icons') as HTMLCollectionOf<Element>
 		Array.from(icons).forEach(card => {

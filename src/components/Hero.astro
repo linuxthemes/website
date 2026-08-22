@@ -1,25 +1,24 @@
 ---
-import { Code } from 'astro-expressive-code/components';
+import { Code } from 'astro-expressive-code/components'
 ---
 
 <script src='https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js'></script>
 <script src='https://buttons.github.io/buttons.js'></script>
 
-<section class='flex xl:flex-row w-screen xl:w-full flex-col items-center justify-between p-8  md:items-centers'>
-	<div class='flex flex-col items-center  text-center text-(--color-text)'>
-		
-        <div class='flex flex-row items-center justify-center p-4' >
+<section class='md:items-centers flex w-screen flex-col items-center justify-between p-8 xl:w-full xl:flex-row'>
+	<div class='flex flex-col items-center text-center text-(--color-text)'>
+		<div class='flex flex-row items-center justify-center p-4'>
 			<img class='h-16 w-16' src='/linuxthemes.png' />
-			<h1 class='px-4 md:text-6xl bg-linear-to-br from-orange-500 via-green-500 to-blue-500 bg-clip-text font-mono text-4xl text-transparent'>Themes</h1>
+			<h1 class='bg-linear-to-br from-orange-500 via-green-500 to-blue-500 bg-clip-text px-4 font-mono text-4xl text-transparent md:text-6xl'>Themes</h1>
 		</div>
-		
-        <p class='xl:w-full w-screen p-4'>
-			Themes and program state configuration 
+
+		<p class='w-screen p-4 xl:w-full'>
+			Themes and program state configuration by the <a class='underline' target='_blank' href='https://github.com/linuxthemes'>community</a>.
 		</p>
 
-		<div class='z-[0] sm:w-3/4 md:w-3/5 xl:w-29/32 w-screen p-4'>
+		<div class='z-[0] w-screen p-4 sm:w-3/4 md:w-3/5 xl:w-29/32'>
 			<Code lang='bash' code='source <(curl https://linuxthemes.org/install)' />
-        </div>
+		</div>
 
 		<section class='flex gap-4 p-4'>
 			<a class='github-button' href='https://github.com/linuxthemes' data-color-scheme='no-preference: light; light: light; dark: dark;' data-size='large' aria-label='Follow @linuxthemes on GitHub'>Follow</a>
@@ -45,7 +44,7 @@ import { Code } from 'astro-expressive-code/components';
 		</section>
 	</div>
 
-	<section class='main-carousel mx-4 my-8 w-full xl:w-17/32 bg-(--color-base)' data-flickity='{ "autoPlay": true, "cellAlign": "left", "contain": true }'>
+	<section class='main-carousel mx-4 my-8 w-full bg-(--color-base) xl:w-17/32' data-flickity='{ "autoPlay": true, "cellAlign": "left", "contain": true }'>
 		<div class='carousel-cell rounded-md'>
 			<img src='nord.png' alt='' />
 		</div>
