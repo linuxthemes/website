@@ -1,0 +1,32 @@
+/* https://github.com/morhetz/gruvbox */
+:root {
+  --color-purple: #8f3f71; /* faded purple */
+  --color-red: #9d0006; /* faded red */
+  --color-orange: #af3a03; /* faded orange */
+  --color-yellow: #b57614; /* faded yellow */
+  --color-green: #79740e; /* faded green */
+  --color-cyan: #427b58; /* faded aqua */
+  --color-blue: #076678; /* faded blue */
+
+  --color-text: #3c3836; /* fg1 */
+  --color-subtext: #665c54; /* fg2 */
+  --color-overlay: #d5c4a1; /* bg2 */
+  --color-surface: #ebdbb2; /* bg1 */
+  --color-base: #fbf1c7; /* bg0 */
+}
+
+.dark {
+  --color-purple: #d3869b; /* bright purple */
+  --color-red: #fb4934; /* bright red */
+  --color-orange: #fe8019; /* bright orange */
+  --color-yellow: #fabd2f; /* bright yellow */
+  --color-green: #b8bb26; /* bright green */
+  --color-cyan: #8ec07c; /* bright aqua */
+  --color-blue: #83a598; /* bright blue */
+
+  --color-text: #ebdbb2; /* fg1 */
+  --color-subtext: #bdae93; /* fg2 */
+  --color-overlay: #504945; /* bg2 */
+  --color-surface: #3c3836; /* bg1 */
+  --color-base: #282828; /* bg0 */
+}

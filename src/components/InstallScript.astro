@@ -1,0 +1,26 @@
+---
+import fs from 'node:fs'
+import { Code } from 'astro-expressive-code/components'
+
+const RAW_URL = 'https://raw.githubusercontent.com/linuxthemes/base/refs/heads/base/install'
+
+async function fetchText(url: string) {
+	try {
+		const response = await fetch(url)
+		return response.ok ? await response.text() : ''
+	} catch {
+		return ''
+	}
+}
+
+let script = await fetchText(RAW_URL)
+if (!script.trim()) script = fs.readFileSync('public/install', 'utf8')
+---
+
+<section class='mx-auto flex w-full flex-col items-center p-4 xl:w-29/32'>
+	<h2 class='p-4 text-2xl text-(--color-text)'>Install</h2>
+	<!-- <p class='pb-4 text-(--color-subtext)'>The full script, as fetched by the one-liner above.</p> -->
+	<div class='w-full sm:w-4/5'>
+		<Code lang='bash' code={script.trimEnd()} />
+	</div>
+</section>

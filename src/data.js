@@ -220,7 +220,7 @@ export const programData = [
   },
   {
     id: "eza",
-    icon: "shell.svg",
+    icon: "eza.png",
     files: [
       ".config/eza/theme.yml",
       ".config/eza/base.yml",
@@ -248,11 +248,11 @@ export const programData = [
     documentation: "https://ghostty.org/docs",
     themes: "",
     issues: "https://github.com/ghostty-org/ghostty/issues",
-    tags: "dracula dracula nord catppuccin  tokoyo",
+    tags: "dracula nord catppuccin tokoyo",
   },
   {
     id: "kitty",
-    icon: "shell.svg",
+    icon: "kitty.png",
     files: ["CONTRIBUTING.md"],
     description:
       "kitty is a fast, feature-rich, and cross-platform terminal emulator that uses GPU and SIMD vector CPU instructions for best performance. It supports graphics, ligatures, hyperlinks, scripting, kittens, and more.",
@@ -264,7 +264,7 @@ export const programData = [
   },
   {
     id: "alacritty",
-    icon: "shell.svg",
+    icon: "alacritty.svg",
     files: ["CONTRIBUTING.md"],
     description:
       "Alacritty is a modern terminal emulator that integrates with other applications and allows for extensive configuration.",

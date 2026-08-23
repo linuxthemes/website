@@ -12,25 +12,39 @@ import Banner from '../components/Banner.astro'
 
 		<meta charset='utf-8' />
 		<meta name='viewport' content='width=device-width, initial-scale=1.0' />
-		<!-- <meta name="viewport" content="initial-scale=1, width=device-width" /> -->
 		<meta name='description' content='Turn any Linux installation into a fully-configured, beautiful, and modern system by running a single command.' />
 
 		<meta property='og:site_name' content='Linux Themes' />
 		<meta property='og:title' content='Linux Themes' />
 		<meta property='og:description' content='Turn any Linux installation into a fully-configured, beautiful, and modern system by running a single command.' />
-		<!-- <meta property="og:image" content="https://linuxthemes.org/assets/opengraph.png"> -->
-		<!-- <meta property="og:url" content="https://linuxthemes.org"> -->
 		<meta property='og:type' content='website' />
 
 		<meta name='twitter:title' content='Linux Themes' />
 		<meta name='twitter:description' content='Turn any Linux installation into a fully-configured, beautiful, and modern system by running a single command.' />
-		<!-- <meta name="twitter:image" content="https://linuxthemes.org/assets/opengraph.png"> -->
 		<meta name='twitter:image:alt' content='Linux Themes' />
 		<meta name='twitter:card' content='summary_large_image' />
 
 		<!-- theme sheet -->
 		<link id='theme' rel='stylesheet' href='/styles/base.css' />
-		<link rel='stylesheet' href='https://unpkg.com/flickity@2/dist/flickity.min.css' />
+		<script is:inline>
+			try {
+				// keep in sync with colorThemeMap keys in src/components/Navbar.astro
+				var themeKeys = ['base', 'nord', 'dracula', 'tokoyo', 'github', 'catppuccin', 'gruvbox', 'rosey', 'everforest']
+				var key = localStorage.getItem('theme')
+				if (!key || themeKeys.indexOf(key) === -1) {
+					key = themeKeys[Math.floor(Math.random() * themeKeys.length)]
+					localStorage.setItem('theme', key)
+				}
+				document.getElementById('theme').setAttribute('href', '/styles/' + key + '.css')
+
+				var mode = localStorage.getItem('mode')
+				if (mode !== 'light' && mode !== 'dark') mode = null // system
+				var effective = mode || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+				document.documentElement.classList.toggle('dark', effective === 'dark')
+				document.documentElement.setAttribute('data-mode', mode || 'system')
+			} catch {}
+		</script>
+		<link rel='stylesheet' href='/flickity/flickity.min.css' />
 	</head>
 
 	<Banner />

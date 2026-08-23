@@ -2,13 +2,13 @@
 import { Code } from 'astro-expressive-code/components'
 ---
 
-<script src='https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js'></script>
+<script is:inline src='/flickity/flickity.pkgd.min.js'></script>
 <script src='https://buttons.github.io/buttons.js'></script>
 
 <section class='md:items-centers flex w-screen flex-col items-center justify-between p-8 xl:w-full xl:flex-row'>
 	<div class='flex flex-col items-center text-center text-(--color-text)'>
 		<div class='flex flex-row items-center justify-center p-4'>
-			<img class='h-16 w-16' src='/linuxthemes.png' />
+			<img class='h-16 w-16' src='/linuxthemes.png' alt='linuxthemes logo' />
 			<h1 class='bg-linear-to-br from-orange-500 via-green-500 to-blue-500 bg-clip-text px-4 font-mono text-4xl text-transparent md:text-6xl'>Themes</h1>
 		</div>
 
@@ -28,7 +28,7 @@ import { Code } from 'astro-expressive-code/components'
 
 		<section class='flex w-full place-content-center gap-4 p-4'>
 			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' href='http://linuxthemes.github.io/docs/' aria-label='Docs'>
-				<img class='h-4 w-4' src='linuxthemes.png' />
+				<img class='h-4 w-4' src='linuxthemes.png' alt='' />
 				<span>Docs</span>
 			</a>
 
@@ -44,24 +44,15 @@ import { Code } from 'astro-expressive-code/components'
 		</section>
 	</div>
 
-	<section class='main-carousel mx-4 my-8 w-full bg-(--color-base) xl:w-17/32' data-flickity='{ "autoPlay": true, "cellAlign": "left", "contain": true }'>
+	<section class='main-carousel mx-4 my-8 w-full bg-(--color-base) xl:w-17/32' data-flickity='{ "autoPlay": true, "cellAlign": "left", "contain": true, "imagesLoaded": true }'>
 		<div class='carousel-cell rounded-md'>
-			<img src='nord.png' alt='' />
+			<img src='nord.png' alt='Nord theme preview' width='1920' height='1080' />
 		</div>
 		<div class='carousel-cell rounded-md'>
-			<img src='catppuccin.png' alt='' />
+			<img src='catppuccin.png' alt='Catppuccin theme preview' width='1920' height='1080' />
 		</div>
 		<div class='carousel-cell rounded-md'>
-			<img src='tokoyo.png' alt='' />
-		</div>
-		<div class='carousel-cell rounded-md'>
-			<img src='nord.png' alt='' />
-		</div>
-		<div class='carousel-cell rounded-md'>
-			<img src='catppuccin.png' alt='' />
-		</div>
-		<div class='carousel-cell rounded-md'>
-			<img src='tokoyo.png' alt='' />
+			<img src='tokoyo.png' alt='Tokyo Night theme preview' width='1920' height='1080' />
 		</div>
 	</section>
 </section>

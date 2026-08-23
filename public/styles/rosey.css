@@ -1,0 +1,36 @@
+/* https://rosepinetheme.com/ */
+:root {
+  /* Rosé Pine Dawn */
+  --color-pink: #b4637a; /* love */
+  --color-purple: #907aa9; /* iris */
+  --color-red: #b4637a; /* love */
+  --color-orange: #ea9d34; /* gold */
+  --color-yellow: #ea9d34; /* gold */
+  --color-green: #286983; /* pine */
+  --color-cyan: #56949f; /* foam */
+  --color-blue: #286983; /* pine */
+
+  --color-text: #575279;
+  --color-subtext: #797593; /* subtle */
+  --color-overlay: #9893a5; /* muted */
+  --color-surface: #f2e9e1; /* overlay */
+  --color-base: #faf4ed; /* base */
+}
+
+.dark {
+  /* Rosé Pine Moon */
+  --color-pink: #eb6f92; /* love */
+  --color-purple: #c4a7e7; /* iris */
+  --color-red: #eb6f92; /* love */
+  --color-orange: #f6c177; /* gold */
+  --color-yellow: #f6c177; /* gold */
+  --color-green: #3e8fb0; /* pine */
+  --color-cyan: #9ccfd8; /* foam */
+  --color-blue: #3e8fb0; /* pine */
+
+  --color-text: #e0def4;
+  --color-subtext: #908caa; /* subtle */
+  --color-overlay: #393552; /* overlay */
+  --color-surface: #2a273f; /* surface */
+  --color-base: #232136; /* base */
+}

@@ -1,22 +1,34 @@
 ---
 import { iconData } from '../data'
+
+const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.test(url)
 ---
 
 <h2 class='w-full p-4 text-center text-2xl text-(--color-text)'>Available .icon Packages</h2>
-<ul id='iconsContainer' class='flex w-full flex-col items-center gap-4 p-4'>
+<ul id='iconsContainer' class='flex flex-wrap justify-center p-4 xl:m-16'>
 	{
 		iconData.map(icon => {
 			return (
-				<li class='icons flex w-15/16 flex-row justify-between rounded bg-(--color-surface) p-4 text-(--color-text) shadow-xl xl:w-19/32'>
-					{icon.id}
-					<div>
-						<a target='_blank' href={icon.preview} class='hover:text-(--color-green)'>
-							Preview
-						</a>
-						|
-						<a target='_blank' href={icon.link} class='underline hover:text-(--color-green)'>
-							Package Details
-						</a>
+				<li class='icons p-4 md:w-15/32 xl:w-1/4'>
+					<div class='flex h-full flex-col overflow-hidden rounded-lg bg-(--color-surface) text-(--color-text) shadow-xl transition duration-300'>
+						<div class='flex items-center gap-3 p-6 pb-3'>
+							{icon.icon && <img class='h-8 w-8 shrink-0 rounded object-contain' src={icon.icon} alt='' loading='lazy' />}
+							<h2 class='text-lg font-medium'>{icon.id}</h2>
+						</div>
+
+						{icon.preview && isImageUrl(icon.preview) && <img class='mx-6 aspect-video rounded-md object-cover' src={icon.preview} alt={`${icon.id} icon package preview`} loading='lazy' />}
+
+						<div class='flex grow flex-col justify-between gap-3 p-6 pt-3'>
+							<p class='leading-relaxed text-(--color-subtext)'>{icon.description}</p>
+							<div class='flex items-center gap-4 text-sm'>
+								<a target='_blank' rel='noreferrer' href={icon.preview} class='hover:text-(--color-green)'>
+									Preview
+								</a>
+								<a target='_blank' rel='noreferrer' href={icon.link} class='underline hover:text-(--color-green)'>
+									Package Details
+								</a>
+							</div>
+						</div>
 					</div>
 					<span class='hidden'>{icon.tags}</span>
 				</li>

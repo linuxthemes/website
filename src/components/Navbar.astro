@@ -30,80 +30,142 @@
 			dark: 'catppuccin-mocha',
 			light: 'catppuccin-latte',
 		},
+		gruvbox: {
+			dark: 'gruvbox-dark-medium',
+			light: 'gruvbox-light-medium',
+		},
+		rosey: {
+			dark: 'rose-pine-moon',
+			light: 'rose-pine-dawn',
+		},
+		everforest: {
+			dark: 'everforest-dark',
+			light: 'everforest-light',
+		},
 	}
 
 	type ThemeKeys = keyof typeof colorThemeMap
 
-	let themeKey: ThemeKeys = (Object.keys(colorThemeMap) as ThemeKeys[])[Math.floor(Math.random() * (Object.keys(colorThemeMap) as ThemeKeys[]).length)]
+	const themeKeys = Object.keys(colorThemeMap) as ThemeKeys[]
 
-	;(document.getElementById('theme-button') as HTMLButtonElement).textContent = themeKey.charAt(0).toUpperCase() + themeKey.slice(1)
-	document.getElementById('theme')?.setAttribute('href', `/styles/${themeKey}.css`)
+	let themeKey: ThemeKeys = themeKeys[Math.floor(Math.random() * themeKeys.length)]
 
-	function setMode(mode: 'dark' | 'light') {
-		document.documentElement.classList.toggle('dark', mode === 'dark')
-		document.documentElement.setAttribute('data-theme', colorThemeMap[themeKey][mode])
+	type ModePref = 'light' | 'dark' | 'system'
+	type Mode = Exclude<ModePref, 'system'>
+
+	function getStoredMode(): ModePref {
+		try {
+			const mode = localStorage.getItem('mode')
+			if (mode === 'light' || mode === 'dark') {
+				return mode
+			}
+		} catch {}
+		return 'system'
 	}
 
-	function getPreferredMode() {
-		if (window.matchMedia) {
-			if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-				return 'dark'
-			} else {
-				return 'light'
-			}
+	function getSystemMode(): Mode {
+		if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+			return 'dark'
 		}
 		return 'light'
 	}
 
-	setMode(getPreferredMode())
+	function updateModeButton(stored: ModePref) {
+		const next: ModePref = stored === 'system' ? 'light' : stored === 'light' ? 'dark' : 'system'
+		document.getElementById('mode-sun')?.classList.toggle('hidden', next !== 'light')
+		document.getElementById('mode-moon')?.classList.toggle('hidden', next !== 'dark')
+		document.getElementById('mode-system')?.classList.toggle('hidden', next !== 'system')
+		const toggle = document.getElementById('mode-toggle')
+		toggle?.setAttribute('aria-label', `Switch to ${next} theme`)
+		toggle?.setAttribute('title', `Switch to ${next} theme`)
+	}
+
+	function applyMode() {
+		const stored = getStoredMode()
+		const effective: Mode = stored === 'system' ? getSystemMode() : stored
+		document.documentElement.classList.toggle('dark', effective === 'dark')
+		document.documentElement.setAttribute('data-mode', stored)
+		document.documentElement.setAttribute('data-theme', colorThemeMap[themeKey][effective])
+		updateModeButton(stored)
+	}
+
+	function applyTheme(key: ThemeKeys) {
+		themeKey = key
+		localStorage.setItem('theme', key)
+		const button = document.getElementById('theme-button') as HTMLButtonElement
+		button.textContent = key.charAt(0).toUpperCase() + key.slice(1)
+		document.getElementById('theme')?.setAttribute('href', `/styles/${key}.css`)
+		document.querySelectorAll('.theme-option').forEach(option => {
+			option.classList.toggle('font-bold', (option as HTMLElement).dataset.theme === key)
+		})
+		applyMode()
+	}
+
+	const storedTheme = localStorage.getItem('theme') as ThemeKeys | null
+	applyTheme(storedTheme && themeKeys.includes(storedTheme) ? storedTheme : themeKey)
+
 	if (window.matchMedia) {
 		var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
 		colorSchemeQuery.addEventListener('change', () => {
-			setMode(getPreferredMode())
+			if (getStoredMode() === 'system') {
+				applyMode()
+			}
 		})
 	}
 
 	document.getElementById('mode-toggle')?.addEventListener('click', () => {
-		if (document.documentElement.classList.contains('dark')) {
-			setMode('light')
-		} else {
-			setMode('dark')
-		}
+		const stored = getStoredMode()
+		const next: ModePref = stored === 'system' ? 'light' : stored === 'light' ? 'dark' : 'system'
+		localStorage.setItem('mode', next)
+		applyMode()
 	})
-
-	const themeOptions = new Set(['base', 'nord', 'dracula', 'tokoyo', 'github', 'catppuccin'])
 
 	document.querySelectorAll('.theme-option').forEach(element => {
 		element.addEventListener('click', () => {
-			const selectedTheme = element.textContent.toLowerCase()
-			if (selectedTheme && themeOptions.has(selectedTheme)) {
-				themeKey = selectedTheme as ThemeKeys
+			const selectedTheme = (element as HTMLElement).dataset.theme as ThemeKeys
+			if (selectedTheme && themeKeys.includes(selectedTheme)) {
+				applyTheme(selectedTheme)
 			}
-			;(document.getElementById('theme-button') as HTMLButtonElement).textContent = element.textContent
-			document.getElementById('theme')?.setAttribute('href', `/styles/${element.textContent.toLowerCase()}.css`)
 		})
 	})
 
-	window.addEventListener('scroll', () => {
+	const searchContainer = document.getElementById('search-container')
+	const searchInput = document.getElementById('search') as HTMLInputElement | null
+	const searchForm = document.getElementById('search-form')
+
+	function hideSearch() {
+		if (searchContainer && !searchContainer.classList.contains('hidden')) {
+			searchContainer.classList.add('hidden')
+		}
+		if (searchInput && searchInput.value !== '') {
+			searchInput.value = ''
+			searchInput.dispatchEvent(new Event('input'))
+		}
+	}
+
+	function onScroll() {
 		const navbar = document.getElementById('navbar')
-		const search = document.getElementById('search-container')
-		const searchInput = document.getElementById('search')
+		const categories = document.getElementById('cardsContainer')
+		const threshold = categories ? categories.getBoundingClientRect().top + window.scrollY - 100 : Number.POSITIVE_INFINITY
+
+		if (!document.querySelector('filepreview')) {
+			if (window.scrollY > threshold) {
+				searchContainer?.classList.remove('hidden')
+			} else {
+				hideSearch()
+			}
+		}
 
 		if (window.scrollY > 50) {
-			if (!document.querySelector('filepreview')) {
-				search?.classList.remove('hidden')
-			}
-			navbar?.classList.add('shadow-xl')
-			navbar?.classList.add('bg-(--color-base)')
+			navbar?.classList.add('shadow-xl', 'bg-(--color-base)')
 		} else {
-			search?.classList.add('hidden')
-			if (searchInput) {
-				searchInput.value = ''
-				searchInput.dispatchEvent(new Event('input'))
-			}
-			navbar?.classList.remove('bg-(--color-base)')
+			navbar?.classList.remove('shadow-xl', 'bg-(--color-base)')
 		}
-	})
+	}
+
+	searchForm?.addEventListener('submit', event => event.preventDefault())
+	window.addEventListener('scroll', onScroll)
+	onScroll()
 </script>
 
 <nav id='navbar' class='sticky top-10 z-1000 flex justify-between rounded-b-md p-2 pr-4 pl-4 text-(--color-text)'>
@@ -113,13 +175,13 @@
 	</div>
 
 	<div class='mx-auto hidden max-w-sm max-[600px]:hidden max-[600px]:w-30' id='search-container'>
-		<form>
+		<form id='search-form'>
 			<label class='relative block'>
 				<span class='absolute inset-y-0 left-0 flex items-center pl-2'>
 					<svg class='h-5 w-5 fill-gray-300' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z' clip-rule='evenodd'></path></svg>
 				</span>
 				<span class='sr-only'>Search</span>
-				<input id='search' class='block w-full rounded-md border border-gray-300 py-2 pr-3 pl-9 text-gray-700 shadow-sm placeholder:text-gray-400 placeholder:italic focus:border-sky-500 focus:outline focus:outline-sky-500 sm:text-sm dark:border-gray-600 dark:text-white' placeholder='Search Themes   ' name='search' />
+				<input id='search' class='block w-full rounded-md border border-gray-300 py-2 pr-3 pl-9 text-gray-700 shadow-sm placeholder:text-gray-400 placeholder:italic focus:border-sky-500 focus:outline focus:outline-sky-500 sm:text-sm dark:border-gray-600 dark:text-white' placeholder='Search…' name='search' />
 			</label>
 		</form>
 	</div>
@@ -133,20 +195,28 @@
 
 			<el-menu anchor='bottom end' popover class='w-56 origin-top-right rounded-md bg-(--color-base) shadow-xl outline-1 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in'>
 				<div class='py-1'>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#'>Base</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#'>Nord</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#'>Dracula</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#'>Tokoyo</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#'>GitHub</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#'>Catppuccin</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='base'>Base</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='nord'>Nord</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='dracula'>Dracula</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='tokoyo'>Tokoyo</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='github'>GitHub</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='catppuccin'>Catppuccin</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='gruvbox'>Gruvbox</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='rosey'>Rose Pine</a>
+					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='everforest'>Everforest</a>
 				</div>
 			</el-menu>
 		</el-dropdown>
 
-		<button id='mode-toggle' class='inline-flex items-center rounded-md border p-1.5 shadow-xl transition-colors dark:hover:bg-(--color-crust) [&_svg]:text-(--color-text) [&_svg]:dark:hover:text-(--color-text)' aria-label='Toggle theme'>
+		<button id='mode-toggle' class='inline-flex items-center rounded-md border p-1.5 shadow-xl transition-colors dark:hover:bg-(--color-crust) [&_svg]:text-(--color-text) [&_svg]:dark:hover:text-(--color-text)' aria-label='Switch to light theme' title='Switch to light theme'>
 			<span class='sr-only'>Toggle theme</span>
-			<svg id='moon' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor' class='size-4 dark:hidden'><path d='M14.438 10.148c.19-.425-.321-.787-.748-.601A5.5 5.5 0 0 1 6.453 2.31c.186-.427-.176-.938-.6-.748a6.501 6.501 0 1 0 8.585 8.586Z'></path></svg>
-			<svg id='sun' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor' class='hidden size-4 dark:block'><path d='M8 1a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 1ZM10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM12.95 4.11a.75.75 0 1 0-1.06-1.06l-1.062 1.06a.75.75 0 0 0 1.061 1.062l1.06-1.061ZM15 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 15 8ZM11.89 12.95a.75.75 0 0 0 1.06-1.06l-1.06-1.062a.75.75 0 0 0-1.062 1.061l1.061 1.06ZM8 12a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 12ZM5.172 11.89a.75.75 0 0 0-1.061-1.062L3.05 11.89a.75.75 0 1 0 1.06 1.06l1.06-1.06ZM4 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 4 8ZM4.11 5.172A.75.75 0 0 0 5.173 4.11L4.11 3.05a.75.75 0 1 0-1.06 1.06l1.06 1.06Z'></path></svg>
+			<svg id='mode-sun' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor' class='size-4' aria-hidden='true'><path d='M8 1a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 1ZM10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM12.95 4.11a.75.75 0 1 0-1.06-1.06l-1.062 1.06a.75.75 0 0 0 1.061 1.062l1.06-1.061ZM15 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 15 8ZM11.89 12.95a.75.75 0 1 0 1.06-1.06l-1.06-1.062a.75.75 0 0 0-1.062 1.061l1.061 1.06ZM8 12a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 12ZM5.172 11.89a.75.75 0 0 0-1.061-1.062L3.05 11.89a.75.75 0 1 0 1.06 1.06l1.06-1.06ZM4 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 4 8ZM4.11 5.172A.75.75 0 0 0 5.173 4.11L4.11 3.05a.75.75 0 1 0-1.06 1.06l1.06 1.06Z'></path></svg>
+			<svg id='mode-moon' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor' class='hidden size-4' aria-hidden='true'><path d='M14.438 10.148c.19-.425-.321-.787-.748-.601A5.5 5.5 0 0 1 6.453 2.31c.186-.427-.176-.938-.6-.748a6.501 6.501 0 1 0 8.585 8.586Z'></path></svg>
+			<svg id='mode-system' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='hidden size-4' aria-hidden='true'>
+				<rect width='20' height='14' x='2' y='3' rx='2'></rect>
+				<line x1='8' x2='16' y1='21' y2='21'></line>
+				<line x1='12' x2='12' y1='17' y2='21'></line>
+			</svg>
 		</button>
 	</section>
 </nav>
