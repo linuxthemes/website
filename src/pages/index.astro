@@ -9,12 +9,14 @@ import Layout from '../layouts/Layout.astro'
 ---
 
 <Layout>
-	<main id='main-content' tabindex='-1' class='mx-auto flex w-full max-w-[1400px] flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-12'>
+	<main id='main-content' tabindex='-1' class='mx-auto flex w-full max-w-[1400px] flex-col gap-14 px-4 py-10 sm:gap-16 sm:px-6 lg:px-8 lg:py-12'>
 		<Hero />
 		<InstallScript />
-		<Programs />
-		<Icons />
-		<Themes />
+		<div class='flex flex-col gap-20 sm:gap-24'>
+			<Programs />
+			<Icons />
+			<Themes />
+		</div>
 	</main>
 	<Footer />
 </Layout>

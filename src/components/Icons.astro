@@ -13,7 +13,7 @@ const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.t
 					<li class='search-item'>
 						<article class='flex h-full flex-col gap-3 rounded-lg bg-(--color-surface) p-6 text-(--color-text) shadow-xl transition duration-300'>
 							<div class='flex items-center gap-3'>
-								{icon.icon && <img class='h-8 w-8 shrink-0 rounded object-contain' src={icon.icon} alt='' width='32' height='32' loading='lazy' />}
+								<img class='h-8 w-8 shrink-0 rounded object-contain' src={icon.icon || '/linuxthemes.png'} alt='' width='32' height='32' loading='lazy' />
 								<h3 class='text-lg font-medium'>{icon.id}</h3>
 							</div>
 
