@@ -98,6 +98,10 @@ const contents = await Promise.all(
 		border-bottom: 3px solid var(--color-cyan);
 	}
 
+	.tabcontent :global(.expressive-code .copy) {
+		transform: translate(var(--filepreview-scroll-x, 0px), var(--filepreview-scroll-y, 0px));
+	}
+
 	.tabcontent[hidden] {
 		display: none;
 	}
@@ -133,6 +137,16 @@ const contents = await Promise.all(
 		tabs.forEach(tab => {
 			tab.addEventListener('focusin', () => selectTab(tab))
 			tab.addEventListener('click', () => selectTab(tab))
+		})
+
+		const updateScrollOffset = (panel: HTMLElement) => {
+			panel.style.setProperty('--filepreview-scroll-x', `${panel.scrollLeft}px`)
+			panel.style.setProperty('--filepreview-scroll-y', `${panel.scrollTop}px`)
+		}
+
+		panels.forEach(panel => {
+			updateScrollOffset(panel)
+			panel.addEventListener('scroll', () => updateScrollOffset(panel), { passive: true })
 		})
 
 		copyButton?.addEventListener('click', async () => {
