@@ -9,22 +9,22 @@ const slides = [
 const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 ---
 
-<section class='flex w-screen flex-col items-center justify-between p-8 md:items-center xl:w-full xl:flex-row'>
-	<div class='flex flex-col items-center text-center text-(--color-text)'>
-		<div class='flex flex-row items-center justify-center p-4'>
+<section class='flex w-full flex-col items-center justify-between gap-10 xl:flex-row xl:gap-12'>
+	<div class='flex w-full max-w-xl min-w-0 flex-col items-center gap-4 text-center text-(--color-text)'>
+		<div class='flex flex-row items-center justify-center'>
 			<img class='h-16 w-16' src='/linuxthemes.png' alt='linuxthemes logo' width='64' height='64' />
 			<h1 class='px-4 font-sans text-4xl font-extrabold tracking-tight text-(--color-text) md:text-6xl'>Themes</h1>
 		</div>
 
-		<p class='w-screen p-4 xl:w-full'>
+		<p>
 			Themes and program state configuration by the <a class='underline' target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes'>community</a>.
 		</p>
 
-		<div class='z-[0] w-screen p-4 sm:w-3/4 md:w-3/5 xl:w-29/32'>
+		<div class='w-full py-1'>
 			<Code lang='bash' code='source <(curl https://linuxthemes.org/install)' />
 		</div>
 
-		<section class='flex w-full place-content-center gap-4 p-4'>
+		<section class='flex w-full flex-wrap place-content-center gap-4 pt-1'>
 			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' rel='noopener noreferrer' href='https://linuxthemes.github.io/docs/' aria-label='Docs'>
 				<img class='h-4 w-4' src='linuxthemes.png' alt='' width='16' height='16' />
 				<span>Docs</span>
@@ -42,7 +42,7 @@ const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 		</section>
 	</div>
 
-	<section class='main-carousel mx-4 my-8 flex w-full flex-col gap-3 bg-(--color-base) xl:w-17/32' aria-roledescription='carousel' aria-label='Theme previews'>
+	<section class='main-carousel flex w-full flex-col gap-3 bg-(--color-base) xl:w-17/32' aria-roledescription='carousel' aria-label='Theme previews'>
 		<div class='relative'>
 			<div class='carousel-track' tabindex='0' role='group' aria-label='Slides'>
 				{

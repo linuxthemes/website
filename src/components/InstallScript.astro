@@ -17,8 +17,8 @@ let script = await fetchText(RAW_URL)
 if (!script.trim()) script = fs.readFileSync('public/install', 'utf8')
 ---
 
-<section class='mx-auto flex w-full max-w-[1400px] flex-col items-center px-4 py-6 sm:px-6'>
-	<h2 class='mb-5 text-2xl font-semibold text-(--color-text)'>Install</h2>
+<section class='flex w-full flex-col items-center'>
+	<h2 class='mb-5 text-center text-2xl font-semibold text-(--color-text)'>Install</h2>
 	<div class='w-full'>
 		<Code lang='bash' code={script.trimEnd()} />
 	</div>

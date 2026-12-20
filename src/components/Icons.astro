@@ -4,9 +4,9 @@ import { iconData } from '../data'
 const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.test(url)
 ---
 
-<section aria-labelledby='icons-heading' class='mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6'>
-	<h2 id='icons-heading' class='mb-6 text-center text-2xl font-semibold text-(--color-text)'>Available .icon Packages</h2>
-	<ul id='iconsContainer' class='grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
+<section aria-labelledby='icons-heading' class='flex w-full flex-col'>
+	<h2 id='icons-heading' class='mb-5 text-center text-2xl font-semibold text-(--color-text)'>Available .icon Packages</h2>
+	<ul id='iconsContainer' class='grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
 		{
 			iconData.map(icon => {
 				return (

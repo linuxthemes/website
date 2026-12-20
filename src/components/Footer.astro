@@ -2,11 +2,13 @@
 const year = new Date().getFullYear()
 ---
 
-<footer class='flex w-full flex-col items-center gap-2 border-t border-(--color-surface) p-8 text-(--color-subtext)'>
-	<div class='flex items-center gap-6 text-sm font-bold'>
-		<a class='hover:text-(--color-text)' target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes'>GitHub</a>
-		<a class='hover:text-(--color-text)' target='_blank' rel='noopener noreferrer' href='https://codeberg.org/linuxthemes'>Codeberg</a>
-		<a class='hover:text-(--color-text)' target='_blank' rel='noopener noreferrer' href='https://linuxthemes.github.io/docs/'>Docs</a>
+<footer class='w-full border-t border-(--color-surface) text-(--color-subtext)'>
+	<div class='mx-auto flex w-full max-w-[1400px] flex-col items-center gap-3 px-4 py-8 sm:px-6 lg:px-8'>
+		<div class='flex items-center gap-6 text-sm font-bold'>
+			<a class='hover:text-(--color-text)' target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes'>GitHub</a>
+			<a class='hover:text-(--color-text)' target='_blank' rel='noopener noreferrer' href='https://codeberg.org/linuxthemes'>Codeberg</a>
+			<a class='hover:text-(--color-text)' target='_blank' rel='noopener noreferrer' href='https://linuxthemes.github.io/docs/'>Docs</a>
+		</div>
+		<p class='text-xs'>© {year} linuxthemes — built by the community.</p>
 	</div>
-	<p class='text-xs'>© {year} linuxthemes — built by the community.</p>
 </footer>
