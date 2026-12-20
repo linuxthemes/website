@@ -7,6 +7,9 @@ dist/
 # dependencies
 node_modules/
 
+# task runner cache
+.task/
+
 # logs
 npm-debug.log*
 yarn-debug.log*

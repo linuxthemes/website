@@ -1,0 +1,73 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  install:
+    desc: Install dependencies
+    sources:
+      - package.json
+      - package-lock.json
+    generates:
+      - node_modules/.package-lock.json
+    preconditions:
+      - sh: command -v npm >/dev/null 2>&1
+        msg: npm is required to install dependencies
+    cmds:
+      - printf '\033[1;34minstall\033[0m %s\n' 'installing dependencies'
+      - npm install
+
+  build:
+    desc: Build the production site
+    deps: [install]
+    sources:
+      - src/**/*
+      - public/**/*
+      - astro.config.mjs
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+    generates:
+      - dist/index.html
+    cmds:
+      - printf '\033[1;34mbuild\033[0m %s\n' 'building site'
+      - npm run build
+
+  dev:
+    desc: Start the dev server
+    deps: [install]
+    cmds:
+      - printf '\033[1;34mdev\033[0m %s\n' 'starting dev server'
+      - npm run dev
+
+  start:
+    desc: Preview the production build
+    deps: [build]
+    cmds:
+      - printf '\033[1;34mstart\033[0m %s\n' 'starting preview server'
+      - npm run preview
+
+  format:
+    desc: Format files with Prettier
+    deps: [install]
+    cmds:
+      - printf '\033[1;34mformat\033[0m %s\n' 'formatting files'
+      - npx prettier --write .
+
+  update:
+    desc: Update dependencies within semver ranges
+    deps: [install]
+    cmds:
+      - printf '\033[1;34mupdate\033[0m %s\n' 'updating dependencies'
+      - npm update
+
+  remove:
+    desc: Remove build output and dependencies
+    prompt: Remove dist, .astro, and node_modules?
+    cmds:
+      - printf '\033[1;34mremove\033[0m %s\n' 'removing build output and dependencies'
+      - rm -rf dist .astro node_modules
