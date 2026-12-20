@@ -2,6 +2,7 @@
 import { themesData } from '../data'
 
 const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.test(url)
+const FALLBACK_PREVIEW = 'https://sudo-adduser-jordan.github.io/bucket.png'
 ---
 
 <section aria-labelledby='themes-heading' class='flex w-full flex-col'>
@@ -13,11 +14,13 @@ const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.t
 					<li class='search-item'>
 						<article class='flex h-full flex-col gap-4 rounded-lg bg-(--color-surface) p-6 text-(--color-text) shadow-xl transition duration-300'>
 							<div class='flex items-center gap-3'>
-								<img class='h-8 w-8 shrink-0 rounded object-contain' src={theme.icon || '/linuxthemes.png'} alt='' width='32' height='32' loading='lazy' />
+								<img class='h-8 w-8 shrink-0 rounded object-contain' src={theme.icon || '/linuxthemes.png'} alt='' width='32' height='32' loading='lazy' data-fallback-src='/linuxthemes.png' />
 								<h3 class='text-lg font-medium'>{theme.id}</h3>
 							</div>
 
-							{theme.preview && isImageUrl(theme.preview) && <img class='aspect-video w-full rounded-md object-cover' src={theme.preview} alt={`${theme.id} theme preview`} width='640' height='360' loading='lazy' />}
+							<div class='aspect-video w-full overflow-hidden rounded-md bg-(--color-base)'>
+								<img class={theme.preview && isImageUrl(theme.preview) ? 'h-full w-full object-cover' : 'h-full w-full object-contain p-4'} src={theme.preview && isImageUrl(theme.preview) ? theme.preview : FALLBACK_PREVIEW} alt={theme.preview && isImageUrl(theme.preview) ? `${theme.id} theme preview` : `${theme.id} preview unavailable`} width='640' height='360' loading='lazy' data-fallback-src={FALLBACK_PREVIEW} />
+							</div>
 
 							<div class='mt-auto flex items-center gap-4 text-sm'>
 								<a target='_blank' rel='noopener noreferrer' href={theme.preview} class='hover:text-(--color-green)'>
@@ -47,6 +50,19 @@ const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.t
 		themesContainer?.querySelectorAll<HTMLElement>('.search-item').forEach(card => {
 			const text = (card.textContent ?? '').toLowerCase()
 			card.hidden = !text.includes(filter)
+		})
+	})
+
+	document.querySelectorAll<HTMLImageElement>('img[data-fallback-src]').forEach(image => {
+		image.addEventListener('error', () => {
+			const fallback = image.dataset.fallbackSrc
+			if (fallback && image.getAttribute('src') !== fallback) {
+				image.setAttribute('src', fallback)
+				if (fallback.startsWith('http')) {
+					image.classList.remove('object-cover')
+					image.classList.add('object-contain', 'p-4')
+				}
+			}
 		})
 	})
 </script>
