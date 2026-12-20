@@ -28,6 +28,13 @@
       "source": "sudo-adduser-jordan/skills",
       "sourceType": "github"
     },
+    "dockerfile": {
+      "commit": "a1d053a8d2f2d578649bfa17ee0e5e1a9a6cb086",
+      "computedHash": "2aebf98c3c5bdcad8ed6fae35ac7fe2b9202969173b9ada057dea1756ffa855a",
+      "skillPath": "skills/tooling/dockerfile/SKILL.md",
+      "source": "petr-korobeinikov/skills",
+      "sourceType": "github"
+    },
     "modern-web-guidance": {
       "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
