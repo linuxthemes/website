@@ -10,7 +10,7 @@ export const themesData = [
   },
   {
     id: "whitesur",
-    icon: "nord.svg",
+    icon: "https://raw.githubusercontent.com/vinceliuice/WhiteSur-icon-theme/master/logo.png",
     description: " MacOS like theme for all gtk based desktops.",
     link: "https://github.com/vinceliuice/WhiteSur-gtk-theme",
     preview:
