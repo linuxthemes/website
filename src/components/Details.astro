@@ -11,41 +11,45 @@ type Program = {
 }
 
 const { program } = Astro.props as { program: Program }
+
+const links = [
+	{
+		href: program.homepage,
+		label: 'Homepage',
+		icon: `<circle cx='12' cy='12' r='10'></circle><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'></path><path d='M2 12h20'></path>`,
+	},
+	{
+		href: program.documentation,
+		label: 'Documentation',
+		icon: `<path d='M12 7v14'></path><path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'></path>`,
+	},
+	{
+		href: program.themes,
+		label: 'Themes',
+		icon: `<path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z'></path><circle cx='13.5' cy='6.5' r='.5' fill='currentColor'></circle><circle cx='17.5' cy='10.5' r='.5' fill='currentColor'></circle><circle cx='8.5' cy='7.5' r='.5' fill='currentColor'></circle><circle cx='6.5' cy='12.5' r='.5' fill='currentColor'></circle>`,
+	},
+	{
+		href: program.issues,
+		label: 'Issues',
+		icon: `<circle cx='12' cy='12' r='10'></circle><line x1='12' x2='12' y1='8' y2='12'></line><line x1='12' x2='12.01' y1='16' y2='16'></line>`,
+	},
+].filter(link => link.href)
 ---
 
-<section class='flex w-full flex-col gap-2 rounded bg-(--color-base) p-4 shadow-2xl outline-2 outline-(--color-cyan) transition duration-300 md:sticky md:top-35 md:order-1 md:h-fit md:w-13/32 xl:w-8/32'>
-	<h2 class='w-full rounded-md bg-(--color-cyan) p-2 text-(--color-base)'>Program Details</h2>
-	<div class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.homepage && 'hidden']}>
-		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-			<circle cx='12' cy='12' r='10'></circle>
-			<path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'></path>
-			<path d='M2 12h20'></path>
-		</svg>
-		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.homepage}>Homepage</a>
-	</div>
-	<div id='details-docs' class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.documentation && 'hidden']}>
-		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-			<path d='M12 7v14'></path>
-			<path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'></path>
-		</svg>
-		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.documentation}>Documentation</a>
-	</div>
-	<div id='details-information' class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.themes && 'hidden']}>
-		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-			<path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z'></path>
-			<circle cx='13.5' cy='6.5' r='.5' fill='currentColor'></circle>
-			<circle cx='17.5' cy='10.5' r='.5' fill='currentColor'></circle>
-			<circle cx='8.5' cy='7.5' r='.5' fill='currentColor'></circle>
-			<circle cx='6.5' cy='12.5' r='.5' fill='currentColor'></circle>
-		</svg>
-		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.themes}>Themes</a>
-	</div>
-	<div id='details-issues' class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.issues && 'hidden']}>
-		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-			<circle cx='12' cy='12' r='10'></circle>
-			<line x1='12' x2='12' y1='8' y2='12'></line>
-			<line x1='12' x2='12.01' y1='16' y2='16'></line>
-		</svg>
-		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.issues}>Issues</a>
+<section class='flex w-full flex-col gap-3 rounded-xl border border-(--color-overlay)/30 bg-(--color-surface) p-5 shadow-lg lg:sticky lg:top-28 lg:h-fit' aria-labelledby='program-details-heading'>
+	<h2 id='program-details-heading' class='text-xs font-semibold tracking-wider text-(--color-subtext) uppercase'>Program Details</h2>
+	<div class='flex flex-col gap-1'>
+		{
+			links.map(link => (
+				<a class='group flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-(--color-text) transition hover:bg-(--color-overlay)/20 hover:text-(--color-cyan)' target='_blank' rel='noopener noreferrer' href={link.href}>
+					<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' set:html={link.icon} />
+					<span>{link.label}</span>
+					<svg aria-hidden='true' class='ml-auto size-4 shrink-0 opacity-50 transition group-hover:opacity-100' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+						<path d='M7 17 17 7' />
+						<path d='M7 7h10v10' />
+					</svg>
+				</a>
+			))
+		}
 	</div>
 </section>

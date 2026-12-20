@@ -15,35 +15,39 @@ const { program } = Astro.props
 ---
 
 <Layout title={`${program.id} | Themes`}>
-	<main id='main-content' tabindex='-1' class='flex flex-col items-center justify-center p-4 py-8'>
-		<section class='flex w-full flex-col items-center justify-center rounded bg-(--color-surface) p-4 shadow-2xl lg:w-4/5 xl:w-4/5'>
-			<picture>
-				<source type='image/webp' srcset='/hero/nord-1280.webp 1280w, /hero/nord-1920.webp 1920w' sizes='(max-width: 768px) 80vw, 50vw' />
-				<img id='program-preview' class='m-4 w-4/5 rounded-md shadow-2xl md:w-3/5' src='/nord.png' alt={`${program.id} theme preview`} width='1920' height='1080' fetchpriority='high' decoding='async' />
-			</picture>
+	<main id='main-content' tabindex='-1' class='mx-auto w-full max-w-[1400px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12'>
+		<div class='flex flex-col gap-6'>
+			<header class='flex flex-col gap-5 rounded-xl border border-(--color-overlay)/30 bg-(--color-surface) p-6 shadow-lg md:flex-row md:items-center md:justify-between'>
+				<div class='flex min-w-0 flex-col gap-3'>
+					<nav aria-label='Breadcrumb'>
+						<ol class='flex flex-wrap items-center gap-2 text-sm text-(--color-subtext)'>
+							<li><a class='hover:text-(--color-text)' href='/'>Home</a></li>
+							<li aria-hidden='true'>/</li>
+							<li><a class='hover:text-(--color-text)' href='/#programs-heading'>Programs</a></li>
+							<li aria-hidden='true'>/</li>
+							<li class='text-(--color-text)' aria-current='page'>{program.id}</li>
+						</ol>
+					</nav>
 
-			<div class='flex w-full flex-col items-center justify-between gap-4 p-4 md:flex-row'>
-				<h1 id='program-title' class='betweenplace-content-center flex rounded bg-(--color-base) p-4 text-6xl text-(--color-text) shadow-2xl max-[400px]:m-2 max-[400px]:text-4xl'>
-					<img src={program.icon ? `/${program.icon}` : '/linuxthemes.png'} class='w-16 p-1 pr-4' alt='' width='64' height='64' />
-					{program.id}
-				</h1>
-				<a target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes/base' aria-label='Manual' class='button flex w-fit cursor-pointer place-content-center items-center gap-[1ch] rounded-md bg-(--color-base) px-4 py-2 font-bold text-(--color-text) shadow-xl transition duration-300 hover:bg-(--color-green) hover:text-(--color-text)'>
-					<img class='h-6 w-6' src='/linuxthemes.png' alt='' width='24' height='24' />
-					<span>Get Theme</span>
-				</a>
-			</div>
-
-			<div class='flex w-full flex-col gap-4 p-4 md:flex-row md:justify-between'>
-				<Details program={program} />
-
-				<div class='flex flex-col gap-4 md:w-21/32'>
-					<div id='program-description' class='flex flex-col rounded bg-(--color-base) p-4 text-lg text-(--color-text) shadow-2xl'>
-						{program.description}
+					<div class='flex items-center gap-3'>
+						<img class='h-10 w-10 shrink-0 object-contain' src={program.icon ? `/${program.icon}` : '/linuxthemes.png'} alt='' width='40' height='40' />
+						<h1 id='program-title' class='text-3xl font-extrabold tracking-tight text-(--color-text) md:text-4xl'>{program.id}</h1>
 					</div>
 
-					<FilePreview program={program} />
+					<p class='max-w-prose leading-relaxed text-(--color-subtext)'>{program.description}</p>
 				</div>
+
+				<a target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes/base' class='inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-(--color-cyan) px-4 py-2.5 text-sm font-semibold text-(--color-base) shadow-md transition duration-300 hover:bg-(--color-blue) hover:text-(--color-text)'>
+					<img class='h-6 w-6' src='/linuxthemes.png' alt='' width='24' height='24' />
+					<span>Get Theme</span>
+					<span class='sr-only'> for {program.id}</span>
+				</a>
+			</header>
+
+			<div class='grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start'>
+				<FilePreview program={program} />
+				<Details program={program} />
 			</div>
-		</section>
+		</div>
 	</main>
 </Layout>

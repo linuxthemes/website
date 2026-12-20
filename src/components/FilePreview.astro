@@ -51,28 +51,44 @@ const contents = await Promise.all(
 )
 ---
 
-<section class='filepreview flex flex-col rounded shadow-2xl outline-2 outline-(--color-cyan)' aria-label='Configuration files'>
-	<div focusgroup='tablist nomemory' role='tablist' aria-label='Configuration files' class='tab flex flex-wrap overflow-hidden rounded-t-md bg-(--color-surface)'>
+<section class='filepreview flex flex-col overflow-hidden rounded-xl border border-(--color-overlay)/30 bg-(--color-surface) shadow-lg' aria-labelledby='files-heading'>
+	<div class='flex items-center justify-between gap-3 px-4 pt-4'>
+		<h2 id='files-heading' class='text-xs font-semibold tracking-wider text-(--color-subtext) uppercase'>
+			Configuration files <span class='font-normal normal-case'>({program.files.length})</span>
+		</h2>
+		<button type='button' class='copy-button min-h-8 rounded-md border border-(--color-overlay)/30 bg-(--color-base) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition hover:bg-(--color-cyan) hover:text-(--color-base)'>Copy</button>
+	</div>
+
+	<div focusgroup='tablist nomemory' role='tablist' aria-label='Configuration files' class='tab mt-3 flex gap-1 overflow-x-auto overscroll-contain border-b border-(--color-overlay)/20 px-3'>
 		{
 			program.files.map((file, index) => (
-				<button type='button' role='tab' id={`tab-${program.id}-${index}`} aria-selected={index === 0 ? 'true' : 'false'} {...(index === 0 ? { focusgroupstart: '' } : {})} class='tablinks cursor-pointer px-2 py-3 text-sm text-(--color-text) transition duration-300 hover:bg-(--color-cyan) hover:text-(--color-base)'>
+				<button type='button' role='tab' id={`tab-${program.id}-${index}`} aria-selected={index === 0 ? 'true' : 'false'} {...(index === 0 ? { focusgroupstart: '' } : {})} class='tablinks shrink-0 cursor-pointer rounded-t-md px-3 py-2.5 text-sm whitespace-nowrap text-(--color-text) transition duration-200 hover:bg-(--color-cyan) hover:text-(--color-base)'>
 					{file}
 				</button>
 			))
 		}
 	</div>
+
 	{
 		contents.map((file, index) => (
-			<div id={`panel-${program.id}-${index}`} role='tabpanel' aria-labelledby={`tab-${program.id}-${index}`} tabindex='0' hidden={index !== 0} class='tabcontent'>
+			<div id={`panel-${program.id}-${index}`} role='tabpanel' aria-labelledby={`tab-${program.id}-${index}`} tabindex='0' hidden={index !== 0} class='tabcontent max-h-[32rem] overflow-auto overscroll-contain'>
 				{file.content && <Code code={file.content} lang={file.lang} />}
 			</div>
 		))
 	}
+
+	<p class='sr-only' role='status' aria-live='polite'></p>
 </section>
 
 <style>
+	.tab {
+		scrollbar-width: thin;
+	}
+
 	.tab button[aria-selected='true'] {
 		position: relative;
+		background-color: color-mix(in srgb, var(--color-base) 65%, transparent);
+		font-weight: 600;
 	}
 
 	.tab button[aria-selected='true']::after {
@@ -92,9 +108,13 @@ const contents = await Promise.all(
 	if (root) {
 		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
 		const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
+		const copyButton = root.querySelector<HTMLButtonElement>('.copy-button')
+		const copyStatus = root.querySelector<HTMLElement>('[role="status"]')
+		let selectedIndex = 0
+		let resetTimer: number | undefined
 
 		const selectTab = (selected: HTMLButtonElement) => {
-			const selectedIndex = tabs.indexOf(selected)
+			selectedIndex = tabs.indexOf(selected)
 			tabs.forEach((tab, index) => {
 				const active = index === selectedIndex
 				tab.setAttribute('aria-selected', String(active))
@@ -104,11 +124,37 @@ const contents = await Promise.all(
 			panels.forEach((panel, index) => {
 				panel.hidden = index !== selectedIndex
 			})
+			if (copyButton) copyButton.textContent = 'Copy'
+			if (copyStatus) copyStatus.textContent = ''
+			window.clearTimeout(resetTimer)
+			selected.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 		}
 
 		tabs.forEach(tab => {
 			tab.addEventListener('focusin', () => selectTab(tab))
 			tab.addEventListener('click', () => selectTab(tab))
+		})
+
+		copyButton?.addEventListener('click', async () => {
+			const panel = panels[selectedIndex]
+			const code = panel?.querySelector('pre code') ?? panel?.querySelector('pre')
+			const text = code?.textContent ?? ''
+			if (!text) return
+
+			try {
+				await navigator.clipboard.writeText(text)
+				copyButton.textContent = 'Copied'
+				if (copyStatus) copyStatus.textContent = 'Copied to clipboard'
+			} catch {
+				copyButton.textContent = 'Copy failed'
+				if (copyStatus) copyStatus.textContent = 'Unable to copy to clipboard'
+			}
+
+			window.clearTimeout(resetTimer)
+			resetTimer = window.setTimeout(() => {
+				if (copyButton) copyButton.textContent = 'Copy'
+				if (copyStatus) copyStatus.textContent = ''
+			}, 1600)
 		})
 
 		async function ensureFocusGroup() {
