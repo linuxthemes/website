@@ -1,49 +1,47 @@
-# AGENTS.md
+# Agent Instructions
 
-Guidance for AI coding agents working in this repository.
+Static marketing/docs site for linuxthemes: Astro 5 + Tailwind CSS 4
+(`@tailwindcss/vite`) and astro-expressive-code, deployed to GitHub Pages
+(see `CNAME`).
 
-## Project
+## Package Manager
 
-Static marketing/docs site for linuxthemes, built with Astro 5 + Tailwind CSS 4
-(via `@tailwindcss/vite`) and astro-expressive-code. Deployed as a static site
-(GitHub Pages, see `CNAME`).
+- Use **npm**: `npm install` (`package-lock.json` committed)
 
 ## Commands
 
-- `npm install` — install dependencies (`node_modules` is not committed)
-- `npm run dev` — dev server
-- `npm run build` — production build (requires network access; see below)
-- `npm run preview` — serve the built site
-- Formatting: `npx prettier --write .` (there is no lint/typecheck script)
+| Task | Command |
+|---|---|
+| Dev server | `npm run dev` |
+| Production build | `npm run build` (requires network; config files fetched at build time) |
+| Preview build | `npm run preview` |
+| Format | `npx prettier --write .` |
 
-## Code style
-
-Enforced by `.prettierrc` for `.astro` files:
-tabs, no semicolons, single quotes (incl. JSX attributes), trailing commas,
-`arrowParens: avoid`, very large printWidth (don't manually wrap long lines).
+No lint or typecheck script.
 
 ## Architecture
 
-- `src/data.js` — single source of truth: `themesData`, `iconData`,
-  `programData`. Add/edit programs, themes, icons here only.
-- `src/pages/programs/[id].astro` — program detail page; composes
-  `Details.astro` (links) and `FilePreview.astro` (config file tabs).
-- `src/components/FilePreview.astro` — fetches each program's config files
-  from raw.githubusercontent.com/linuxthemes/base **at build time**; builds
-  fall back to CONTRIBUTING.md when a file is missing or the request fails.
-- Theme system:
-  - `public/styles/<theme>.css` defines `--color-*` CSS variables
-    (`:root` = light, `.dark` overrides).
-  - Navbar dropdown swaps the `<link id="theme">` stylesheet and toggles the
-    `.dark` class; mode follows `prefers-color-scheme` with manual toggle.
-  - Code block themes are listed in `astro.config.mjs` (expressive-code) and
-    scoped via the `data-theme` attribute; keep names in sync with the navbar
-    theme map.
-- Search: the navbar `#search` input drives client-side filtering implemented
-  in per-component `<script>` blocks (Programs/Themes/Icons).
+- `src/data.js` — single source of truth: `themesData`, `iconData`, `programData`.
+- `src/pages/programs/[id].astro` — program detail page; composes `Details.astro` and `FilePreview.astro`.
+- `src/components/FilePreview.astro` — fetches program config files from `linuxthemes/base` at build time; falls back to `CONTRIBUTING.md` when missing or failed.
+- Themes: `public/styles/<theme>.css` defines `--color-*` variables (`:root` light, `.dark` overrides); `src/components/Navbar.astro` swaps the stylesheet, toggles `.dark`, and maps themes to expressive-code themes in `astro.config.mjs`.
+- Search filtering runs client-side in `Programs.astro`, `Themes.astro`, and `Icons.astro` scripts.
 
-## Conventions
+## Key Conventions
 
-- Never commit secrets or keys.
+- Keep expressive-code theme names in `astro.config.mjs` in sync with the theme map in `src/components/Navbar.astro`.
 - Images go in `public/`; compress large PNGs before committing.
-- Keep commits focused; match existing quote/format style before committing.
+
+## External References
+
+| Need | File |
+|---|---|
+| Formatting rules | `.prettierrc` |
+| Deployment workflow | `.github/workflows/deploy.yml` |
+
+## Commit Attribution
+
+AI commits MUST include:
+```
+Co-Authored-By: (the agent's name and attribution byline)
+```
