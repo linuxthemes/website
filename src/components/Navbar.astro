@@ -63,6 +63,16 @@
 		return 'system'
 	}
 
+	function getStoredTheme(): ThemeKeys | null {
+		try {
+			const theme = localStorage.getItem('theme')
+			if (theme && themeKeys.includes(theme as ThemeKeys)) {
+				return theme as ThemeKeys
+			}
+		} catch {}
+		return null
+	}
+
 	function getSystemMode(): Mode {
 		if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
 			return 'dark'
@@ -77,7 +87,6 @@
 		document.getElementById('mode-system')?.classList.toggle('hidden', next !== 'system')
 		const toggle = document.getElementById('mode-toggle')
 		toggle?.setAttribute('aria-label', `Switch to ${next} theme`)
-		toggle?.setAttribute('title', `Switch to ${next} theme`)
 	}
 
 	function applyMode() {
@@ -86,23 +95,28 @@
 		document.documentElement.classList.toggle('dark', effective === 'dark')
 		document.documentElement.setAttribute('data-mode', stored)
 		document.documentElement.setAttribute('data-theme', colorThemeMap[themeKey][effective])
+		document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', stored === 'system' ? 'light dark' : stored)
 		updateModeButton(stored)
 	}
 
 	function applyTheme(key: ThemeKeys) {
 		themeKey = key
-		localStorage.setItem('theme', key)
-		const button = document.getElementById('theme-button') as HTMLButtonElement
-		button.textContent = key.charAt(0).toUpperCase() + key.slice(1)
+		try {
+			localStorage.setItem('theme', key)
+		} catch {}
+		const button = document.getElementById('theme-button')
+		if (button) button.textContent = key.charAt(0).toUpperCase() + key.slice(1)
 		document.getElementById('theme')?.setAttribute('href', `/styles/${key}.css`)
 		document.querySelectorAll('.theme-option').forEach(option => {
-			option.classList.toggle('font-bold', (option as HTMLElement).dataset.theme === key)
+			const selected = (option as HTMLElement).dataset.theme === key
+			option.classList.toggle('font-bold', selected)
+			option.setAttribute('aria-pressed', String(selected))
 		})
 		applyMode()
 	}
 
-	const storedTheme = localStorage.getItem('theme') as ThemeKeys | null
-	applyTheme(storedTheme && themeKeys.includes(storedTheme) ? storedTheme : themeKey)
+	const storedTheme = getStoredTheme()
+	applyTheme(storedTheme ?? themeKey)
 
 	if (window.matchMedia) {
 		var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
@@ -113,10 +127,22 @@
 		})
 	}
 
+	window.addEventListener('storage', event => {
+		if (event.key === 'mode') {
+			applyMode()
+		}
+		if (event.key === 'theme') {
+			const nextTheme = getStoredTheme()
+			if (nextTheme) applyTheme(nextTheme)
+		}
+	})
+
 	document.getElementById('mode-toggle')?.addEventListener('click', () => {
 		const stored = getStoredMode()
 		const next: ModePref = stored === 'system' ? 'light' : stored === 'light' ? 'dark' : 'system'
-		localStorage.setItem('mode', next)
+		try {
+			localStorage.setItem('mode', next)
+		} catch {}
 		applyMode()
 	})
 
@@ -132,6 +158,7 @@
 	const searchContainer = document.getElementById('search-container')
 	const searchInput = document.getElementById('search') as HTMLInputElement | null
 	const searchForm = document.getElementById('search-form')
+	const searchStatus = document.getElementById('search-status')
 
 	function hideSearch() {
 		if (searchContainer && !searchContainer.classList.contains('hidden')) {
@@ -148,7 +175,7 @@
 		const categories = document.getElementById('cardsContainer')
 		const threshold = categories ? categories.getBoundingClientRect().top + window.scrollY - 100 : Number.POSITIVE_INFINITY
 
-		if (!document.querySelector('filepreview')) {
+		if (!document.querySelector('.filepreview')) {
 			if (window.scrollY > threshold) {
 				searchContainer?.classList.remove('hidden')
 			} else {
@@ -164,51 +191,81 @@
 	}
 
 	searchForm?.addEventListener('submit', event => event.preventDefault())
-	window.addEventListener('scroll', onScroll)
+
+	document.addEventListener('input', event => {
+		const target = event.target
+		if (!(target instanceof HTMLInputElement) || target.id !== 'search') return
+		queueMicrotask(() => {
+			if (!searchStatus) return
+			if (!target.value.trim()) {
+				searchStatus.textContent = ''
+				return
+			}
+			const items = Array.from(document.querySelectorAll<HTMLElement>('.search-item'))
+			const visible = items.filter(item => !item.hidden).length
+			searchStatus.textContent = visible === 0 ? 'No results found' : `${visible} results found`
+		})
+	})
+
+	let scrollFrame = 0
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (scrollFrame) return
+			scrollFrame = requestAnimationFrame(() => {
+				scrollFrame = 0
+				onScroll()
+			})
+		},
+		{ passive: true },
+	)
 	onScroll()
 </script>
 
-<nav id='navbar' class='sticky top-10 z-1000 flex justify-between rounded-b-md p-2 pr-4 pl-4 text-(--color-text)'>
+<nav id='navbar' aria-label='Primary' class='sticky top-10 z-1000 flex justify-between rounded-b-md p-2 pr-4 pl-4 text-(--color-text)'>
 	<div class='flex flex-row place-items-center'>
-		<a href='/' class='flex items-center rounded-md p-2 shadow-xl'><img class='h-6 w-6' src='/linuxthemes.png' /></a>
-		<a href='/' tabindex='-1' class='flex place-items-center rounded-md p-2'>Themes</a>
+		<a href='/' aria-label='Home' class='flex items-center rounded-md p-2 shadow-xl'><img class='h-6 w-6' src='/linuxthemes.png' alt='' width='24' height='24' /></a>
+		<a href='/' class='flex place-items-center rounded-md p-2'>Themes</a>
 	</div>
 
 	<div class='mx-auto hidden max-w-sm max-[600px]:hidden max-[600px]:w-30' id='search-container'>
-		<form id='search-form'>
-			<label class='relative block'>
-				<span class='absolute inset-y-0 left-0 flex items-center pl-2'>
-					<svg class='h-5 w-5 fill-gray-300' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z' clip-rule='evenodd'></path></svg>
-				</span>
-				<span class='sr-only'>Search</span>
-				<input id='search' class='block w-full rounded-md border border-gray-300 py-2 pr-3 pl-9 text-gray-700 shadow-sm placeholder:text-gray-400 placeholder:italic focus:border-sky-500 focus:outline focus:outline-sky-500 sm:text-sm dark:border-gray-600 dark:text-white' placeholder='Search…' name='search' />
-			</label>
-		</form>
+		<search>
+			<form id='search-form'>
+				<label class='relative block' for='search'>
+					<span class='absolute inset-y-0 left-0 flex items-center pl-2'>
+						<svg class='h-5 w-5 fill-gray-300' viewBox='0 0 20 20' aria-hidden='true'><path fill-rule='evenodd' d='M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z' clip-rule='evenodd'></path></svg>
+					</span>
+					<span class='sr-only'>Search themes, icons, and programs</span>
+					<input id='search' type='search' class='block w-full rounded-md border border-gray-300 py-2 pr-3 pl-9 text-gray-700 shadow-sm placeholder:text-gray-400 placeholder:italic focus:border-sky-500 focus:outline focus:outline-sky-500 sm:text-sm dark:border-gray-600 dark:text-white' placeholder='Search…' name='search' />
+				</label>
+			</form>
+		</search>
 	</div>
 
 	<section class='flex flex-row items-center justify-center gap-2'>
 		<el-dropdown class='inline-block'>
-			<button autofocus class='inline-flex w-full justify-center gap-x-1 rounded-md border bg-(--color-base) px-1.5 py-1 text-sm font-semibold text-(--color-text) shadow-xl hover:bg-(--color-crust)'>
-				<p id='theme-button'></p>
+			<button type='button' class='inline-flex w-full justify-center gap-x-1 rounded-md border bg-(--color-base) px-1.5 py-1 text-sm font-semibold text-(--color-text) shadow-xl hover:bg-(--color-crust)'>
+				<span class='sr-only'>Color theme: </span>
+				<span id='theme-button'></span>
 				<svg viewBox='0 0 20 20' fill='currentColor' data-slot='icon' aria-hidden='true' class='-mr-1 size-5 text-gray-400'><path d='M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z' clip-rule='evenodd' fill-rule='evenodd'></path></svg>
 			</button>
 
 			<el-menu anchor='bottom end' popover class='w-56 origin-top-right rounded-md bg-(--color-base) shadow-xl outline-1 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in'>
 				<div class='py-1'>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='base'>Base</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='nord'>Nord</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='dracula'>Dracula</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='tokoyo'>Tokoyo</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='github'>GitHub</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='catppuccin'>Catppuccin</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='gruvbox'>Gruvbox</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='rosey'>Rose Pine</a>
-					<a class='theme-option block px-4 py-2 text-sm text-(--color-text) focus:bg-(--color-overlay)' href='#' data-theme='everforest'>Everforest</a>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='base' aria-pressed='false'>Base</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='nord' aria-pressed='false'>Nord</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='dracula' aria-pressed='false'>Dracula</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='tokoyo' aria-pressed='false'>Tokoyo</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='github' aria-pressed='false'>GitHub</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='catppuccin' aria-pressed='false'>Catppuccin</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='gruvbox' aria-pressed='false'>Gruvbox</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='rosey' aria-pressed='false'>Rose Pine</button>
+					<button type='button' class='theme-option block w-full px-4 py-2 text-left text-sm text-(--color-text) hover:bg-(--color-overlay) focus:bg-(--color-overlay)' data-theme='everforest' aria-pressed='false'>Everforest</button>
 				</div>
 			</el-menu>
 		</el-dropdown>
 
-		<button id='mode-toggle' class='inline-flex items-center rounded-md border p-1.5 shadow-xl transition-colors dark:hover:bg-(--color-crust) [&_svg]:text-(--color-text) [&_svg]:dark:hover:text-(--color-text)' aria-label='Switch to light theme' title='Switch to light theme'>
+		<button id='mode-toggle' type='button' class='inline-flex items-center rounded-md border p-1.5 shadow-xl transition-colors dark:hover:bg-(--color-crust) [&_svg]:text-(--color-text) [&_svg]:dark:hover:text-(--color-text)' aria-label='Switch to light theme'>
 			<span class='sr-only'>Toggle theme</span>
 			<svg id='mode-sun' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor' class='size-4' aria-hidden='true'><path d='M8 1a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 1ZM10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM12.95 4.11a.75.75 0 1 0-1.06-1.06l-1.062 1.06a.75.75 0 0 0 1.061 1.062l1.06-1.061ZM15 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 15 8ZM11.89 12.95a.75.75 0 1 0 1.06-1.06l-1.06-1.062a.75.75 0 0 0-1.062 1.061l1.061 1.06ZM8 12a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 12ZM5.172 11.89a.75.75 0 0 0-1.061-1.062L3.05 11.89a.75.75 0 1 0 1.06 1.06l1.06-1.06ZM4 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 4 8ZM4.11 5.172A.75.75 0 0 0 5.173 4.11L4.11 3.05a.75.75 0 1 0-1.06 1.06l1.06 1.06Z'></path></svg>
 			<svg id='mode-moon' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor' class='hidden size-4' aria-hidden='true'><path d='M14.438 10.148c.19-.425-.321-.787-.748-.601A5.5 5.5 0 0 1 6.453 2.31c.186-.427-.176-.938-.6-.748a6.501 6.501 0 1 0 8.585 8.586Z'></path></svg>

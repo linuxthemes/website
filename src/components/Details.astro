@@ -14,21 +14,21 @@ const { program } = Astro.props as { program: Program }
 ---
 
 <section class='flex w-full flex-col gap-2 rounded bg-(--color-base) p-4 shadow-2xl outline-2 outline-(--color-cyan) transition duration-300 md:sticky md:top-35 md:order-1 md:h-fit md:w-13/32 xl:w-8/32'>
-	<h1 class='w-full rounded-md bg-(--color-cyan) p-2'>Program Details</h1>
+	<h2 class='w-full rounded-md bg-(--color-cyan) p-2 text-(--color-base)'>Program Details</h2>
 	<div class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.homepage && 'hidden']}>
 		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
 			<circle cx='12' cy='12' r='10'></circle>
 			<path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'></path>
 			<path d='M2 12h20'></path>
 		</svg>
-		<a class='underline' target='_blank' href={program.homepage}>Homepage</a>
+		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.homepage}>Homepage</a>
 	</div>
 	<div id='details-docs' class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.documentation && 'hidden']}>
 		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
 			<path d='M12 7v14'></path>
 			<path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'></path>
 		</svg>
-		<a class='underline' target='_blank' href={program.documentation}>Documentation</a>
+		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.documentation}>Documentation</a>
 	</div>
 	<div id='details-information' class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.themes && 'hidden']}>
 		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
@@ -38,7 +38,7 @@ const { program } = Astro.props as { program: Program }
 			<circle cx='8.5' cy='7.5' r='.5' fill='currentColor'></circle>
 			<circle cx='6.5' cy='12.5' r='.5' fill='currentColor'></circle>
 		</svg>
-		<a class='underline' target='_blank' href={program.themes}>Themes</a>
+		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.themes}>Themes</a>
 	</div>
 	<div id='details-issues' class:list={['flex flex-row items-center gap-2 text-(--color-text)', !program.issues && 'hidden']}>
 		<svg class='size-5 shrink-0' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
@@ -46,6 +46,6 @@ const { program } = Astro.props as { program: Program }
 			<line x1='12' x2='12' y1='8' y2='12'></line>
 			<line x1='12' x2='12.01' y1='16' y2='16'></line>
 		</svg>
-		<a class='underline' target='_blank' href={program.issues}>Issues</a>
+		<a class='underline' target='_blank' rel='noopener noreferrer' href={program.issues}>Issues</a>
 	</div>
 </section>

@@ -2,33 +2,36 @@
 import { programData } from '../data.js'
 ---
 
-<h2 class='w-full p-4 text-center text-2xl text-(--color-text)'>Supported Programs</h2>
-<section id='cardsContainer' class='flex flex-wrap justify-center xl:m-16'>
-	{
-		programData.map(program => {
-			return (
-				<card class='p-8 md:w-15/32 xl:w-1/4'>
-					<div class='flex h-fit flex-col rounded-lg bg-(--color-surface) p-8 text-(--color-text) shadow-xl transition duration-300'>
-						<div class='mb-3 flex items-center'>
-							<img class='h-8 w-8' src={`/${program.icon}`} alt='' />
-							<h2 class='pl-2 text-lg font-medium'>{program.id}</h2>
-						</div>
+<h2 id='programs-heading' class='w-full p-4 text-center text-2xl text-(--color-text)'>Supported Programs</h2>
+<section aria-labelledby='programs-heading'>
+	<ul id='cardsContainer' class='flex flex-wrap justify-center xl:m-16'>
+		{
+			programData.map(program => {
+				return (
+					<li class='search-item p-8 md:w-15/32 xl:w-1/4'>
+						<article class='flex h-fit flex-col rounded-lg bg-(--color-surface) p-8 text-(--color-text) shadow-xl transition duration-300'>
+							<div class='mb-3 flex items-center'>
+								<img class='h-8 w-8' src={`/${program.icon}`} alt='' width='32' height='32' />
+								<h3 class='pl-2 text-lg font-medium'>{program.id}</h3>
+							</div>
 
-						<div class='flex grow flex-col justify-between'>
-							<p class='leading-relaxed text-(--color-subtext)'>{program.description}</p>
-							<a href={`programs/${program.id}`} class='mt-3 inline-flex items-center text-(--color-text) hover:text-(--color-green)'>
-								Configuration
-								<svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' class='ml-2 h-4 w-4' viewBox='0 0 24 24'>
-									<path d='M5 12h14M12 5l7 7-7 7' />
-								</svg>
-							</a>
-						</div>
-					</div>
-					<span class='hidden'>{program.tags}</span>
-				</card>
-			)
-		})
-	}
+							<div class='flex grow flex-col justify-between'>
+								<p class='leading-relaxed text-(--color-subtext)'>{program.description}</p>
+								<a href={`programs/${program.id}`} class='mt-3 inline-flex items-center text-(--color-text) hover:text-(--color-green)'>
+									Configuration
+									<span class='sr-only'> for {program.id}</span>
+									<svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' class='ml-2 h-4 w-4' viewBox='0 0 24 24'>
+										<path d='M5 12h14M12 5l7 7-7 7' />
+									</svg>
+								</a>
+							</div>
+							<span class='hidden'>{program.tags}</span>
+						</article>
+					</li>
+				)
+			})
+		}
+	</ul>
 </section>
 
 <script>
@@ -36,15 +39,10 @@ import { programData } from '../data.js'
 	const searchInput = document.getElementById('search') as HTMLInputElement | null
 
 	searchInput?.addEventListener('input', () => {
-		const filter = searchInput.value.toLowerCase()
-		const cards = cardsContainer?.getElementsByTagName('card') as HTMLCollectionOf<Element>
-		Array.from(cards).forEach(card => {
-			const text = card.textContent.toLowerCase()
-			if (text.includes(filter)) {
-				card.classList.remove('hidden')
-			} else {
-				card.classList.add('hidden')
-			}
+		const filter = searchInput.value.trim().toLowerCase()
+		cardsContainer?.querySelectorAll<HTMLElement>('.search-item').forEach(card => {
+			const text = (card.textContent ?? '').toLowerCase()
+			card.hidden = !text.includes(filter)
 		})
 	})
 </script>

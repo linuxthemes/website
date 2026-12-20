@@ -14,18 +14,21 @@ export async function getStaticPaths() {
 const { program } = Astro.props
 ---
 
-<Layout>
-	<main class='flex flex-col items-center justify-center p-4 py-8'>
+<Layout title={`${program.id} | Themes`}>
+	<main id='main-content' tabindex='-1' class='flex flex-col items-center justify-center p-4 py-8'>
 		<section class='flex w-full flex-col items-center justify-center rounded bg-(--color-surface) p-4 shadow-2xl lg:w-4/5 xl:w-4/5'>
-			<img id='program-preview' class='m-4 w-4/5 rounded-md shadow-2xl md:w-3/5' src='/nord.png' alt={`${program.id} theme preview`} />
+			<picture>
+				<source type='image/webp' srcset='/hero/nord-1280.webp 1280w, /hero/nord-1920.webp 1920w' sizes='(max-width: 768px) 80vw, 50vw' />
+				<img id='program-preview' class='m-4 w-4/5 rounded-md shadow-2xl md:w-3/5' src='/nord.png' alt={`${program.id} theme preview`} width='1920' height='1080' fetchpriority='high' decoding='async' />
+			</picture>
 
 			<div class='flex w-full flex-col items-center justify-between gap-4 p-4 md:flex-row'>
 				<h1 id='program-title' class='betweenplace-content-center flex rounded bg-(--color-base) p-4 text-6xl text-(--color-text) shadow-2xl max-[400px]:m-2 max-[400px]:text-4xl'>
-					<img src=`/${program.icon}` class='w-16 p-1 pr-4' alt='' />
+					<img src={`/${program.icon}`} class='w-16 p-1 pr-4' alt='' width='64' height='64' />
 					{program.id}
 				</h1>
-				<a target='_blank' href='https://github.com/linuxthemes/base' aria-label='Manual' class='button flex w-fit cursor-pointer place-content-center items-center gap-[1ch] rounded-md bg-(--color-base) px-4 py-2 font-bold text-(--color-text) shadow-xl transition duration-300 hover:bg-(--color-green) hover:text-(--color-text)'>
-					<img class='h-6 w-6' src='/linuxthemes.png' alt='' />
+				<a target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes/base' aria-label='Manual' class='button flex w-fit cursor-pointer place-content-center items-center gap-[1ch] rounded-md bg-(--color-base) px-4 py-2 font-bold text-(--color-text) shadow-xl transition duration-300 hover:bg-(--color-green) hover:text-(--color-text)'>
+					<img class='h-6 w-6' src='/linuxthemes.png' alt='' width='24' height='24' />
 					<span>Get Theme</span>
 				</a>
 			</div>

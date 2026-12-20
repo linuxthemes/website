@@ -51,45 +51,73 @@ const contents = await Promise.all(
 )
 ---
 
-<filepreview class='flex flex-col rounded shadow-2xl outline-2 outline-(--color-cyan)'>
-	<tabs id='tab' class='tab rounded-top-md flex flex-wrap overflow-hidden bg-(--color-surface)'>
-		{program.files.map(file => <button class='tablinks cursor-pointer px-2 py-3 text-sm text-(--color-text) transition duration-300 hover:bg-(--color-cyan) hover:text-(--color-base)'>{file}</button>)}
-	</tabs>
+<section class='filepreview flex flex-col rounded shadow-2xl outline-2 outline-(--color-cyan)' aria-label='Configuration files'>
+	<div focusgroup='tablist nomemory' role='tablist' aria-label='Configuration files' class='tab flex flex-wrap overflow-hidden rounded-t-md bg-(--color-surface)'>
+		{
+			program.files.map((file, index) => (
+				<button type='button' role='tab' id={`tab-${program.id}-${index}`} aria-selected={index === 0 ? 'true' : 'false'} {...(index === 0 ? { focusgroupstart: '' } : {})} class='tablinks cursor-pointer px-2 py-3 text-sm text-(--color-text) transition duration-300 hover:bg-(--color-cyan) hover:text-(--color-base)'>
+					{file}
+				</button>
+			))
+		}
+	</div>
 	{
-		contents.map(file => (
-			<div id={file.file} class='tabcontent'>
+		contents.map((file, index) => (
+			<div id={`panel-${program.id}-${index}`} role='tabpanel' aria-labelledby={`tab-${program.id}-${index}`} tabindex='0' hidden={index !== 0} class='tabcontent'>
 				{file.content && <Code code={file.content} lang={file.lang} />}
 			</div>
 		))
 	}
-</filepreview>
+</section>
 
 <style>
-	.tabcontent {
+	.tab button[aria-selected='true'] {
+		position: relative;
+	}
+
+	.tab button[aria-selected='true']::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		border-bottom: 3px solid var(--color-cyan);
+	}
+
+	.tabcontent[hidden] {
 		display: none;
 	}
 </style>
 
 <script>
-	function openTab(event: Event, file: string) {
-		Array.from(document.getElementsByClassName('tabcontent')).forEach(element => {
-			;(element as HTMLElement).style.display = 'none'
+	const root = document.querySelector<HTMLElement>('.filepreview')
+	if (root) {
+		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+		const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
+
+		const selectTab = (selected: HTMLButtonElement) => {
+			const selectedIndex = tabs.indexOf(selected)
+			tabs.forEach((tab, index) => {
+				const active = index === selectedIndex
+				tab.setAttribute('aria-selected', String(active))
+				if (active) tab.setAttribute('focusgroupstart', '')
+				else tab.removeAttribute('focusgroupstart')
+			})
+			panels.forEach((panel, index) => {
+				panel.hidden = index !== selectedIndex
+			})
+		}
+
+		tabs.forEach(tab => {
+			tab.addEventListener('focusin', () => selectTab(tab))
+			tab.addEventListener('click', () => selectTab(tab))
 		})
 
-		Array.from(document.getElementsByClassName('tablinks')).forEach(element => {
-			element.classList.remove('active')
-		})
+		async function ensureFocusGroup() {
+			if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+				const { polyfill } = await import('@microsoft/focusgroup-polyfill')
+				polyfill(root)
+			}
+		}
 
-		const content = document.getElementById(file)
-		if (content) content.style.display = 'block'
-		;(event.currentTarget as HTMLButtonElement).classList.add('active')
+		ensureFocusGroup()
 	}
-
-	Array.from(document.getElementsByClassName('tablinks')).forEach(element => {
-		element.addEventListener('click', event => {
-			openTab(event, element.textContent ?? '')
-		})
-	})
-
-	document.querySelector('.tablinks')?.click()
 </script>

@@ -1,19 +1,25 @@
 ---
 import { Code } from 'astro-expressive-code/components'
+
+const slides = [
+	{ name: 'nord', alt: 'Nord theme preview' },
+	{ name: 'catppuccin', alt: 'Catppuccin theme preview' },
+	{ name: 'tokoyo', alt: 'Tokyo Night theme preview' },
+]
+const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 ---
 
-<script is:inline src='/flickity/flickity.pkgd.min.js'></script>
-<script src='https://buttons.github.io/buttons.js'></script>
+<script is:inline src='https://buttons.github.io/buttons.js' defer></script>
 
-<section class='md:items-centers flex w-screen flex-col items-center justify-between p-8 xl:w-full xl:flex-row'>
+<section class='flex w-screen flex-col items-center justify-between p-8 md:items-center xl:w-full xl:flex-row'>
 	<div class='flex flex-col items-center text-center text-(--color-text)'>
 		<div class='flex flex-row items-center justify-center p-4'>
-			<img class='h-16 w-16' src='/linuxthemes.png' alt='linuxthemes logo' />
+			<img class='h-16 w-16' src='/linuxthemes.png' alt='linuxthemes logo' width='64' height='64' />
 			<h1 class='bg-linear-to-br from-orange-500 via-green-500 to-blue-500 bg-clip-text px-4 font-mono text-4xl text-transparent md:text-6xl'>Themes</h1>
 		</div>
 
 		<p class='w-screen p-4 xl:w-full'>
-			Themes and program state configuration by the <a class='underline' target='_blank' href='https://github.com/linuxthemes'>community</a>.
+			Themes and program state configuration by the <a class='underline' target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes'>community</a>.
 		</p>
 
 		<div class='z-[0] w-screen p-4 sm:w-3/4 md:w-3/5 xl:w-29/32'>
@@ -27,32 +33,180 @@ import { Code } from 'astro-expressive-code/components'
 		</section>
 
 		<section class='flex w-full place-content-center gap-4 p-4'>
-			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' href='http://linuxthemes.github.io/docs/' aria-label='Docs'>
-				<img class='h-4 w-4' src='linuxthemes.png' alt='' />
+			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' rel='noopener noreferrer' href='https://linuxthemes.github.io/docs/' aria-label='Docs'>
+				<img class='h-4 w-4' src='linuxthemes.png' alt='' width='16' height='16' />
 				<span>Docs</span>
 			</a>
 
-			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' href='https://github.com/linuxthemes' aria-label='GitHub'>
-				<svg width='16' height='16' viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><defs><circle id='b' cx='64' cy='64' r='56'></circle><filter x='-7.1%' y='-5.4%' width='114.3%' height='114.3%' filterUnits='objectBoundingBox' id='a'><feMorphology radius='1' operator='dilate' in='SourceAlpha' result='shadowSpreadOuter1'></feMorphology><feOffset dy='2' in='shadowSpreadOuter1' result='shadowOffsetOuter1'></feOffset><feGaussianBlur stdDeviation='2' in='shadowOffsetOuter1' result='shadowBlurOuter1'></feGaussianBlur><feComposite in='shadowBlurOuter1' in2='SourceAlpha' operator='out' result='shadowBlurOuter1'></feComposite><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.240942029 0' in='shadowBlurOuter1'></feColorMatrix></filter><linearGradient x1='50%' y1='0%' x2='50%' y2='100%' id='c'><stop stop-color='#FEFEFE' offset='0%'></stop><stop stop-color='#E0E0E0' offset='100%'></stop></linearGradient><circle id='d' cx='64' cy='63' r='52'></circle><linearGradient x1='50%' y1='100%' x2='50%' y2='0%' id='g'><stop stop-color='#492779' offset='0%'></stop><stop stop-color='#892793' offset='100%'></stop></linearGradient><path d='M12 64.034c0 23.025 14.885 42.472 35.555 49.367 2.6.456 3.575-1.105 3.575-2.47 0-1.237-.065-5.334-.065-9.692C38 103.644 34.62 98.05 33.58 95.124c-.585-1.496-3.12-6.114-5.33-7.35-1.82-.976-4.42-3.382-.065-3.447 4.095-.065 7.02 3.772 7.995 5.333 4.68 7.87 12.155 5.66 15.145 4.293.455-3.382 1.82-5.66 3.315-6.96-11.57-1.3-23.66-5.788-23.66-25.69 0-5.66 2.015-10.343 5.33-13.985-.52-1.3-2.34-6.634.52-13.79 0 0 4.355-1.365 14.3 5.334 4.16-1.17 8.58-1.756 13-1.756s8.84.586 13 1.756c9.945-6.764 14.3-5.333 14.3-5.333 2.86 7.154 1.04 12.487.52 13.788 3.315 3.642 5.33 8.26 5.33 13.984 0 19.968-12.155 24.39-23.725 25.692 1.885 1.626 3.51 4.748 3.51 9.626 0 6.96-.065 12.553-.065 14.31 0 1.365.975 2.99 3.575 2.47C101.115 106.507 116 86.995 116 64.035 116 35.284 92.73 12 64 12S12 35.285 12 64.034z' id='e'></path><filter x='-.5%' y='-.5%' width='101%' height='102%' filterUnits='objectBoundingBox' id='f'><feOffset dy='1' in='SourceAlpha' result='shadowOffsetOuter1'></feOffset><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.529296875 0' in='shadowOffsetOuter1'></feColorMatrix></filter><filter x='-1%' y='-1%' width='101.9%' height='103%' filterUnits='objectBoundingBox' id='h'><feGaussianBlur stdDeviation='1' in='SourceAlpha' result='shadowBlurInner1'></feGaussianBlur><feOffset in='shadowBlurInner1' result='shadowOffsetInner1'></feOffset><feComposite in='shadowOffsetInner1' in2='SourceAlpha' operator='arithmetic' k2='-1' k3='1' result='shadowInnerInner1'></feComposite><feColorMatrix values='0 0 0 0 0.258823529 0 0 0 0 0.137254902 0 0 0 0 0.431372549 0 0 0 0.703549592 0' in='shadowInnerInner1'></feColorMatrix></filter></defs><g fill='none' fill-rule='evenodd'><path d='M0 0h128v128H0z'></path><use fill='#000' filter='url(#a)' xlink:href='#b'></use><use stroke-opacity='.5' stroke='#BABABA' stroke-width='2' fill-opacity='0' fill='#FFF' xlink:href='#b'></use><circle fill='url(#c)' cx='64' cy='64' r='56'></circle><g><use fill='#000' filter='url(#f)' xlink:href='#e'></use><use fill='url(#g)' xlink:href='#e'></use><use fill='#000' filter='url(#h)' xlink:href='#e'></use></g></g></svg>
+			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' rel='noopener noreferrer' href='https://github.com/linuxthemes' aria-label='GitHub'>
+				<svg aria-hidden='true' width='16' height='16' viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><defs><circle id='b' cx='64' cy='64' r='56'></circle><filter x='-7.1%' y='-5.4%' width='114.3%' height='114.3%' filterUnits='objectBoundingBox' id='a'><feMorphology radius='1' operator='dilate' in='SourceAlpha' result='shadowSpreadOuter1'></feMorphology><feOffset dy='2' in='shadowSpreadOuter1' result='shadowOffsetOuter1'></feOffset><feGaussianBlur stdDeviation='2' in='shadowOffsetOuter1' result='shadowBlurOuter1'></feGaussianBlur><feComposite in='shadowBlurOuter1' in2='SourceAlpha' operator='out' result='shadowBlurOuter1'></feComposite><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.240942029 0' in='shadowBlurOuter1'></feColorMatrix></filter><linearGradient x1='50%' y1='0%' x2='50%' y2='100%' id='c'><stop stop-color='#FEFEFE' offset='0%'></stop><stop stop-color='#E0E0E0' offset='100%'></stop></linearGradient><circle id='d' cx='64' cy='63' r='52'></circle><linearGradient x1='50%' y1='100%' x2='50%' y2='0%' id='g'><stop stop-color='#492779' offset='0%'></stop><stop stop-color='#892793' offset='100%'></stop></linearGradient><path d='M12 64.034c0 23.025 14.885 42.472 35.555 49.367 2.6.456 3.575-1.105 3.575-2.47 0-1.237-.065-5.334-.065-9.692C38 103.644 34.62 98.05 33.58 95.124c-.585-1.496-3.12-6.114-5.33-7.35-1.82-.976-4.42-3.382-.065-3.447 4.095-.065 7.02 3.772 7.995 5.333 4.68 7.87 12.155 5.66 15.145 4.293.455-3.382 1.82-5.66 3.315-6.96-11.57-1.3-23.66-5.788-23.66-25.69 0-5.66 2.015-10.343 5.33-13.985-.52-1.3-2.34-6.634.52-13.79 0 0 4.355-1.365 14.3 5.334 4.16-1.17 8.58-1.756 13-1.756s8.84.586 13 1.756c9.945-6.764 14.3-5.333 14.3-5.333 2.86 7.154 1.04 12.487.52 13.788 3.315 3.642 5.33 8.26 5.33 13.984 0 19.968-12.155 24.39-23.725 25.692 1.885 1.626 3.51 4.748 3.51 9.626 0 6.96-.065 12.553-.065 14.31 0 1.365.975 2.99 3.575 2.47C101.115 106.507 116 86.995 116 64.035 116 35.284 92.73 12 64 12S12 35.285 12 64.034z' id='e'></path><filter x='-.5%' y='-.5%' width='101%' height='102%' filterUnits='objectBoundingBox' id='f'><feOffset dy='1' in='SourceAlpha' result='shadowOffsetOuter1'></feOffset><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.529296875 0' in='shadowOffsetOuter1'></feColorMatrix></filter><filter x='-1%' y='-1%' width='101.9%' height='103%' filterUnits='objectBoundingBox' id='h'><feGaussianBlur stdDeviation='1' in='SourceAlpha' result='shadowBlurInner1'></feGaussianBlur><feOffset in='shadowBlurInner1' result='shadowOffsetInner1'></feOffset><feComposite in='shadowOffsetInner1' in2='SourceAlpha' operator='arithmetic' k2='-1' k3='1' result='shadowInnerInner1'></feComposite><feColorMatrix values='0 0 0 0 0.258823529 0 0 0 0 0.137254902 0 0 0 0 0.431372549 0 0 0 0.703549592 0' in='shadowInnerInner1'></feColorMatrix></filter></defs><g fill='none' fill-rule='evenodd'><path d='M0 0h128v128H0z'></path><use fill='#000' filter='url(#a)' xlink:href='#b'></use><use stroke-opacity='.5' stroke='#BABABA' stroke-width='2' fill-opacity='0' fill='#FFF' xlink:href='#b'></use><circle fill='url(#c)' cx='64' cy='64' r='56'></circle><g><use fill='#000' filter='url(#f)' xlink:href='#e'></use><use fill='url(#g)' xlink:href='#e'></use><use fill='#000' filter='url(#h)' xlink:href='#e'></use></g></g></svg>
 				<span>GitHub</span>
 			</a>
 
-			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' href='https://codeberg.org/linuxthemes' aria-label='Codeberg'>
-				<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 128 128'><defs><linearGradient id='SVGK4aR3rFf' x1='42519.285' x2='42575.336' y1='-7078.789' y2='-6966.931' gradientTransform='translate(-31147.619 5228.94)scale(.73409)' gradientUnits='userSpaceOnUse' href='#SVGuXfEieMs'></linearGradient><linearGradient id='SVGuXfEieMs'><stop offset='0' stop-color='#2185d0' stop-opacity='0'></stop><stop offset='.495' stop-color='#2185d0' stop-opacity='0.3'></stop><stop offset='1' stop-color='#2185d0' stop-opacity='0.3'></stop></linearGradient></defs><path fill='url(#SVGK4aR3rFf)' d='M65.38 32.468a.558.417 0 0 0-.541.496l24.655 92.413a64 64 0 0 0 28.91-24.785L65.867 32.674a.558.417 0 0 0-.487-.206'></path><path fill='#2185d0' d='M63.998 2.623C28.652 2.623 0 31.28 0 66.625a64.03 64.03 0 0 0 9.77 33.993L63.133 31.63c.378-.495 1.345-.495 1.73 0l53.36 68.987A64 64 0 0 0 128 66.625c0-35.346-28.652-64.002-64.002-64.002'></path></svg>
+			<a class='button flex cursor-pointer place-items-center gap-1 rounded-sm bg-(--color-surface) px-3 py-2 text-sm font-bold text-(--color-text) shadow-md transition duration-300 hover:bg-(--color-cyan)' target='_blank' rel='noopener noreferrer' href='https://codeberg.org/linuxthemes' aria-label='Codeberg'>
+				<svg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 128 128'><defs><linearGradient id='SVGK4aR3rFf' x1='42519.285' x2='42575.336' y1='-7078.789' y2='-6966.931' gradientTransform='translate(-31147.619 5228.94)scale(.73409)' gradientUnits='userSpaceOnUse' href='#SVGuXfEieMs'></linearGradient><linearGradient id='SVGuXfEieMs'><stop offset='0' stop-color='#2185d0' stop-opacity='0'></stop><stop offset='.495' stop-color='#2185d0' stop-opacity='0.3'></stop><stop offset='1' stop-color='#2185d0' stop-opacity='0.3'></stop></linearGradient></defs><path fill='url(#SVGK4aR3rFf)' d='M65.38 32.468a.558.417 0 0 0-.541.496l24.655 92.413a64 64 0 0 0 28.91-24.785L65.867 32.674a.558.417 0 0 0-.487-.206'></path><path fill='#2185d0' d='M63.998 2.623C28.652 2.623 0 31.28 0 66.625a64.03 64.03 0 0 0 9.77 33.993L63.133 31.63c.378-.495 1.345-.495 1.73 0l53.36 68.987A64 64 0 0 0 128 66.625c0-35.346-28.652-64.002-64.002-64.002'></path></svg>
 				<span>Codeberg</span>
 			</a>
 		</section>
 	</div>
 
-	<section class='main-carousel mx-4 my-8 w-full bg-(--color-base) xl:w-17/32' data-flickity='{ "autoPlay": true, "cellAlign": "left", "contain": true, "imagesLoaded": true }'>
-		<div class='carousel-cell rounded-md'>
-			<img src='nord.png' alt='Nord theme preview' width='1920' height='1080' />
+	<section class='main-carousel mx-4 my-8 flex w-full flex-col gap-3 bg-(--color-base) xl:w-17/32' aria-roledescription='carousel' aria-label='Theme previews'>
+		<div class='carousel-controls flex justify-center gap-2'>
+			<button type='button' data-direction='previous' aria-label='Previous slide' class='min-h-6 rounded-md border bg-(--color-surface) px-3 py-1 text-sm font-semibold text-(--color-text) shadow-md hover:bg-(--color-cyan)'>Previous</button>
+			<button type='button' data-direction='next' aria-label='Next slide' class='min-h-6 rounded-md border bg-(--color-surface) px-3 py-1 text-sm font-semibold text-(--color-text) shadow-md hover:bg-(--color-cyan)'>Next</button>
 		</div>
-		<div class='carousel-cell rounded-md'>
-			<img src='catppuccin.png' alt='Catppuccin theme preview' width='1920' height='1080' />
+
+		<div class='carousel-track' tabindex='0' role='group' aria-label='Slides'>
+			{
+				slides.map((slide, index) => (
+					<div class='carousel-cell' role='group' aria-roledescription='slide' aria-label={`${index + 1} of ${slides.length}`}>
+						<picture>
+							<source type='image/avif' srcset={`/hero/${slide.name}-640.avif 640w, /hero/${slide.name}-1280.avif 1280w, /hero/${slide.name}-1920.avif 1920w`} sizes={sizes} />
+							<source type='image/webp' srcset={`/hero/${slide.name}-640.webp 640w, /hero/${slide.name}-1280.webp 1280w, /hero/${slide.name}-1920.webp 1920w`} sizes={sizes} />
+							<img class='w-full rounded-md' src={`/${slide.name}.png`} alt={slide.alt} width='1920' height='1080' loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} decoding='async' />
+						</picture>
+					</div>
+				))
+			}
 		</div>
-		<div class='carousel-cell rounded-md'>
-			<img src='tokoyo.png' alt='Tokyo Night theme preview' width='1920' height='1080' />
-		</div>
+
+		<nav class='carousel-markers flex justify-center gap-2' aria-label='Choose a slide'>
+			{slides.map((_, index) => <button type='button' class='carousel-marker' aria-label={`Go to slide ${index + 1}`} aria-current={index === 0 ? 'true' : undefined} />)}
+		</nav>
+
+		<p class='sr-only' role='status' aria-live='polite'></p>
 	</section>
 </section>
+
+<style>
+	.carousel-track {
+		display: flex;
+		gap: 1rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		touch-action: manipulation;
+	}
+
+	.carousel-cell {
+		flex: 0 0 100%;
+		scroll-snap-align: start;
+	}
+
+	.carousel-marker {
+		min-width: 1.5rem;
+		min-height: 1.5rem;
+		padding: 0.5rem;
+		border-radius: 9999px;
+		background-color: var(--color-overlay);
+		background-clip: content-box;
+	}
+
+	.carousel-marker[aria-current='true'] {
+		min-width: 2.5rem;
+		background-color: var(--color-cyan);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.carousel-track {
+			scroll-behavior: smooth;
+		}
+	}
+</style>
+
+<script>
+	const carousel = document.querySelector<HTMLElement>('.main-carousel')
+	if (carousel) {
+		const track = carousel.querySelector<HTMLElement>('.carousel-track')
+		const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.carousel-cell'))
+		const markers = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.carousel-marker'))
+		const status = carousel.querySelector<HTMLElement>('[role="status"]')
+		const prev = carousel.querySelector<HTMLButtonElement>('[data-direction="previous"]')
+		const next = carousel.querySelector<HTMLButtonElement>('[data-direction="next"]')
+
+		if (track && slides.length > 0) {
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+			const supportsScrollEnd = 'onscrollend' in track
+			let current = 0
+			let settled = 0
+			let pending: number | null = null
+			let frame = 0
+			let settleTimer: number | undefined
+
+			const slideOffset = (index: number) => slides[index].offsetLeft - track.offsetLeft
+
+			const nearestIndex = () => {
+				let nearest = 0
+				let nearestDistance = Number.POSITIVE_INFINITY
+				slides.forEach((_, index) => {
+					const distance = Math.abs(slideOffset(index) - track.scrollLeft)
+					if (distance < nearestDistance) {
+						nearestDistance = distance
+						nearest = index
+					}
+				})
+				return nearest
+			}
+
+			const setMarkers = (index: number) => {
+				markers.forEach((marker, markerIndex) => {
+					if (markerIndex === index) marker.setAttribute('aria-current', 'true')
+					else marker.removeAttribute('aria-current')
+				})
+			}
+
+			const settle = () => {
+				pending = null
+				const index = nearestIndex()
+				current = index
+				setMarkers(index)
+				if (status && index !== settled) status.textContent = `Slide ${index + 1} of ${slides.length}`
+				settled = index
+			}
+
+			const goTo = (index: number) => {
+				const target = (index + slides.length) % slides.length
+				const offset = slideOffset(target)
+				if (Math.abs(track.scrollLeft - offset) < 1) {
+					current = target
+					setMarkers(target)
+					settle()
+					return
+				}
+				pending = target
+				current = target
+				setMarkers(target)
+				track.scrollTo({ left: offset, behavior: reduceMotion.matches ? 'auto' : 'smooth' })
+			}
+
+			prev?.addEventListener('click', () => goTo((pending ?? current) - 1))
+			next?.addEventListener('click', () => goTo((pending ?? current) + 1))
+			markers.forEach((marker, index) => marker.addEventListener('click', () => goTo(index)))
+
+			track.addEventListener(
+				'scroll',
+				() => {
+					if (frame) return
+					frame = requestAnimationFrame(() => {
+						frame = 0
+						if (pending === null) {
+							const index = nearestIndex()
+							if (index !== current) {
+								current = index
+								setMarkers(index)
+							}
+						}
+						if (!supportsScrollEnd) {
+							window.clearTimeout(settleTimer)
+							settleTimer = window.setTimeout(settle, 120)
+						}
+					})
+				},
+				{ passive: true },
+			)
+
+			if (supportsScrollEnd) track.addEventListener('scrollend', settle)
+			setMarkers(0)
+		}
+	}
+</script>
