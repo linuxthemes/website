@@ -9,7 +9,7 @@ const slides = [
 const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 ---
 
-<section class='flex w-full flex-col items-center justify-between gap-10 xl:flex-row xl:gap-12'>
+<section class='flex w-full flex-col items-center gap-10'>
 	<div class='flex w-full max-w-xl min-w-0 flex-col items-center gap-4 text-center text-(--color-text)'>
 		<div class='flex flex-row items-center justify-center'>
 			<img class='h-16 w-16' src='/linuxthemes.png' alt='linuxthemes logo' width='64' height='64' />
@@ -42,6 +42,7 @@ const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 		</section>
 	</div>
 
+	{/*
 	<section class='main-carousel flex w-full flex-col gap-3 bg-(--color-base) xl:w-17/32' aria-roledescription='carousel' aria-label='Theme previews'>
 		<div class='relative'>
 			<div class='carousel-track' tabindex='0' role='group' aria-label='Slides'>
@@ -77,6 +78,7 @@ const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 
 		<p class='sr-only' role='status' aria-live='polite'></p>
 	</section>
+	*/}
 </section>
 
 <style>
@@ -141,6 +143,7 @@ const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 	}
 </style>
 
+{/*
 <script>
 	const carousel = document.querySelector<HTMLElement>('.main-carousel')
 	if (carousel) {
@@ -239,3 +242,4 @@ const sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 60vw, 50vw'
 		}
 	}
 </script>
+*/}
