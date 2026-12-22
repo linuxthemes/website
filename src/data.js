@@ -105,6 +105,23 @@ export const iconData = [
 
 export const programData = [
   {
+    id: "xfce",
+    icon: "xfce.svg",
+    files: [
+      ".config/xfce4/terminal/accels.scm",
+      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml",
+      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml",
+      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml",
+    ],
+    description:
+      "Xfce is a lightweight desktop environment for UNIX-like operating systems. It aims to be fast and low on system resources, while still being visually appealing and user friendly.",
+    homepage: "https://xfce.org/",
+    documentation: "https://docs.xfce.org/",
+    themes: "",
+    issues: "https://gitlab.xfce.org/explore/groups?sort=name_desc",
+    tags: "dracula nord border city flex",
+  },
+  {
     id: "kde",
     icon: "kde.svg",
     files: [
@@ -151,62 +168,6 @@ export const programData = [
     tags: "dracula nord",
   },
   {
-    id: "xfce",
-    icon: "xfce.svg",
-    files: [
-      ".config/xfce4/terminal/accels.scm",
-      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml",
-      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml",
-      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml",
-    ],
-    description:
-      "Xfce is a lightweight desktop environment for UNIX-like operating systems. It aims to be fast and low on system resources, while still being visually appealing and user friendly.",
-    homepage: "https://xfce.org/",
-    documentation: "https://docs.xfce.org/",
-    themes: "",
-    issues: "https://gitlab.xfce.org/explore/groups?sort=name_desc",
-    tags: "dracula nord border city flex",
-  },
-  {
-    id: "micro",
-    icon: "micro.svg",
-    files: [".config/micro/bindings.json", ".config/micro/settings.json"],
-    description:
-      "Micro is a modern and intuitive text editor that runs in your terminal. It has features like multiple cursors, syntax highlighting, colorschemes, plugins, and a terminal emulator.",
-    homepage: "https://micro-editor.github.io/",
-    documentation: "https://micro-editor.github.io/about.html",
-    themes: "",
-    issues: "https://github.com/zyedidia/micro/issues",
-    tags: "dracula nord catppuccin",
-  },
-  {
-    id: "neovim",
-    icon: "neovim.svg",
-    files: ["CONTRIBUTING.md"],
-    description:
-      "Neovim is a modern, fast and feature-rich editor that is fully compatible with Vim. It supports plugins, GUIs, LSP, Lua, and more.",
-    homepage: "https://neovim.io/",
-    documentation: "https://neovim.io/doc/",
-    themes: "",
-    issues: "https://github.com/neovim/neovim/issues",
-    tags: "dracula catppuccin github",
-  },
-  {
-    id: "vscode",
-    icon: "vscode.svg",
-    files: [
-      ".config/Code/User/settings.json",
-      ".config/Code/User/keybindings.json",
-    ],
-    description:
-      "Visual Studio Code is a source-code editor developed by Microsoft for Windows, Linux, macOS and web browsers.",
-    homepage: "https://code.visualstudio.com/",
-    documentation: "https://code.visualstudio.com/Docs",
-    themes: "",
-    issues: "https://github.com/microsoft/vscode/issues",
-    tags: "dracula nord catppuccin github",
-  },
-  {
     id: "bash",
     icon: "bash.svg",
     files: [".bashrc"],
@@ -219,26 +180,6 @@ export const programData = [
     tags: "apt pacman emerge dnf rpm yum nala",
   },
   {
-    id: "eza",
-    icon: "eza.png",
-    files: [
-      ".config/eza/theme.yml",
-      ".config/eza/base.yml",
-      ".config/eza/nord.yml",
-      ".config/eza/github.yml",
-      ".config/eza/tokoyo.yml",
-      ".config/eza/dracula.yml",
-      ".config/eza/catppuccin.yml",
-    ],
-    description:
-      "eza is a modern alternative for the venerable file-listing command-line program ls that ships with Unix and Linux operating systems, giving it more features and better defaults.",
-    homepage: "https://eza.rocks/",
-    documentation: "https://github.com/eza-community/eza",
-    themes: "",
-    issues: "https://github.com/eza-community/eza/issues",
-    tags: "base dracula nord catppuccin  tokoyo",
-  },
-  {
     id: "ghostty",
     icon: "ghostty.png",
     files: [".config/ghostty/config"],
@@ -248,6 +189,18 @@ export const programData = [
     documentation: "https://ghostty.org/docs",
     themes: "",
     issues: "https://github.com/ghostty-org/ghostty/issues",
+    tags: "dracula nord catppuccin tokoyo",
+  },
+  {
+    id: "konsole",
+    icon: "kde.svg",
+    files: [".config/konsolerc"],
+    description:
+      "Konsole is a terminal emulator included in the KDE Applications suite.",
+    homepage: "https://apps.kde.org/konsole/",
+    documentation: "https://docs.kde.org/stable5/en/konsole/konsole/",
+    themes: "",
+    issues: "https://bugs.kde.org/enter_bug.cgi?product=konsole",
     tags: "dracula nord catppuccin tokoyo",
   },
   {
@@ -273,5 +226,103 @@ export const programData = [
     themes: "",
     issues: "https://github.com/alacritty/alacritty/issues",
     tags: "",
+  },
+  {
+    id: "xfce-terminal",
+    icon: "xfce.svg",
+    files: [
+      ".config/xfce4/terminal/accels.scm",
+      ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml",
+    ],
+    description:
+      "Xfce Terminal is a lightweight and easy to use terminal emulator application for the Xfce desktop environment.",
+    homepage: "https://docs.xfce.org/apps/xfce4-terminal/start",
+    documentation: "https://docs.xfce.org/apps/xfce4-terminal/start",
+    themes: "",
+    issues: "https://gitlab.xfce.org/apps/xfce4-terminal/-/issues",
+    tags: "dracula nord border",
+  },
+  {
+    id: "dolphin",
+    icon: "kde.svg",
+    files: ["CONTRIBUTING.md"],
+    description:
+      "Dolphin is a file manager for KDE with a focus on simplicity and usability.",
+    homepage: "https://apps.kde.org/dolphin/",
+    documentation: "https://docs.kde.org/stable5/en/dolphin/dolphin/",
+    themes: "",
+    issues: "https://bugs.kde.org/enter_bug.cgi?product=dolphin",
+    tags: "",
+  },
+  {
+    id: "thunar",
+    icon: "xfce.svg",
+    files: [
+      ".config/Thunar/accels.scm",
+      ".config/Thunar/uca.xml",
+      ".config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml",
+    ],
+    description:
+      "Thunar is a modern file manager for the Xfce Desktop Environment.",
+    homepage: "https://docs.xfce.org/xfce/thunar/start",
+    documentation: "https://docs.xfce.org/xfce/thunar/start",
+    themes: "",
+    issues: "https://gitlab.xfce.org/xfce/thunar/-/issues",
+    tags: "dracula nord border",
+  },
+  {
+    id: "eza",
+    icon: "eza.png",
+    files: [
+      ".config/eza/theme.yml",
+      ".config/eza/catppuccin.yml",
+      ".config/eza/dracula.yml",
+      ".config/eza/nord.yml",
+      ".config/eza/onedark.yml",
+      ".config/eza/tokoyo.yml",
+    ],
+    description:
+      "eza is a modern alternative for the venerable file-listing command-line program ls that ships with Unix and Linux operating systems, giving it more features and better defaults.",
+    homepage: "https://eza.rocks/",
+    documentation: "https://github.com/eza-community/eza",
+    themes: "",
+    issues: "https://github.com/eza-community/eza/issues",
+    tags: "base dracula nord catppuccin  tokoyo",
+  },
+  {
+    id: "rofi",
+    icon: "",
+    files: [".config/rofi/config.rasi"],
+    description:
+      "Rofi is a window switcher, application launcher and dmenu replacement.",
+    homepage: "https://github.com/davatorium/rofi",
+    documentation: "https://github.com/davatorium/rofi/wiki",
+    themes: "",
+    issues: "https://github.com/davatorium/rofi/issues",
+    tags: "dracula nord",
+  },
+  {
+    id: "neovim",
+    icon: "neovim.svg",
+    files: ["CONTRIBUTING.md"],
+    description:
+      "Neovim is a modern, fast and feature-rich editor that is fully compatible with Vim. It supports plugins, GUIs, LSP, Lua, and more.",
+    homepage: "https://neovim.io/",
+    documentation: "https://neovim.io/doc/",
+    themes: "",
+    issues: "https://github.com/neovim/neovim/issues",
+    tags: "dracula catppuccin github",
+  },
+  {
+    id: "micro",
+    icon: "micro.svg",
+    files: [".config/micro/bindings.json", ".config/micro/settings.json"],
+    description:
+      "Micro is a modern and intuitive text editor that runs in your terminal. It has features like multiple cursors, syntax highlighting, colorschemes, plugins, and a terminal emulator.",
+    homepage: "https://micro-editor.github.io/",
+    documentation: "https://micro-editor.github.io/about.html",
+    themes: "",
+    issues: "https://github.com/zyedidia/micro/issues",
+    tags: "dracula nord catppuccin",
   },
 ];
