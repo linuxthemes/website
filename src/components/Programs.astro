@@ -9,19 +9,17 @@ import { programData } from '../data.js'
 			programData.map(program => {
 				return (
 					<li class='search-item'>
-						<article class='flex h-full w-full flex-col gap-4 rounded-lg bg-(--color-surface) p-6 text-(--color-text) shadow-xl transition duration-300'>
+						<article class='group flex h-full w-full flex-col gap-4 rounded-lg bg-(--color-surface) p-6 text-(--color-text) shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl'>
 							<div class='flex items-center gap-3'>
-								<img class='h-8 w-8 shrink-0' src={program.icon ? `/${program.icon}` : '/linuxthemes.png'} alt='' width='32' height='32' data-fallback-src='/linuxthemes.png' />
-								<h3 class='text-lg font-medium'>{program.id}</h3>
+								<img class='h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-110' src={program.icon ? `/${program.icon}` : '/linuxthemes.png'} alt='' width='32' height='32' data-fallback-src='/linuxthemes.png' />
+								<h3 class='text-lg font-medium transition-colors duration-300 group-hover:text-(--color-green)'>{program.id}</h3>
+								<a href={`programs/${program.id}`} class='ml-auto inline-flex w-fit items-center text-(--color-text) transition-colors duration-300 hover:text-(--color-green)' aria-label={`Configuration for ${program.id}`}>
+									<span class='sr-only'>Configuration for {program.id}</span>
+									<svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' class='h-4 w-4 transition-transform duration-300 group-hover:translate-x-1' viewBox='0 0 24 24'>
+										<path d='M5 12h14M12 5l7 7-7 7' />
+									</svg>
+								</a>
 							</div>
-
-							<a href={`programs/${program.id}`} class='mt-auto inline-flex w-fit items-center text-(--color-text) hover:text-(--color-green)'>
-								Configuration
-								<span class='sr-only'> for {program.id}</span>
-								<svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' class='ml-2 h-4 w-4' viewBox='0 0 24 24'>
-									<path d='M5 12h14M12 5l7 7-7 7' />
-								</svg>
-							</a>
 							<span class='hidden'>{program.tags}</span>
 						</article>
 					</li>
