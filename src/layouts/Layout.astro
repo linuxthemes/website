@@ -45,8 +45,7 @@ const { title = 'Themes | Linux Themes' } = Astro.props
 				var themeKeys = ['base', 'nord', 'dracula', 'tokoyo', 'github', 'catppuccin', 'gruvbox', 'rosey', 'everforest']
 				var key = localStorage.getItem('theme')
 				if (!key || themeKeys.indexOf(key) === -1) {
-					key = themeKeys[Math.floor(Math.random() * themeKeys.length)]
-					localStorage.setItem('theme', key)
+					key = 'base'
 				}
 				document.getElementById('theme').setAttribute('href', '/styles/' + key + '.css')
 

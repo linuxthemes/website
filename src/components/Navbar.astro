@@ -48,7 +48,7 @@
 
 	const themeKeys = Object.keys(colorThemeMap) as ThemeKeys[]
 
-	let themeKey: ThemeKeys = themeKeys[Math.floor(Math.random() * themeKeys.length)]
+	let themeKey: ThemeKeys = 'base'
 
 	type ModePref = 'light' | 'dark' | 'system'
 	type Mode = Exclude<ModePref, 'system'>
