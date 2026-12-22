@@ -50,11 +50,10 @@ const { title = 'Themes | Linux Themes' } = Astro.props
 				document.getElementById('theme').setAttribute('href', '/styles/' + key + '.css')
 
 				var mode = localStorage.getItem('mode')
-				if (mode !== 'light' && mode !== 'dark') mode = null
-				var effective = mode || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-				document.documentElement.classList.toggle('dark', effective === 'dark')
-				document.documentElement.setAttribute('data-mode', mode || 'system')
-				document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', mode || 'light dark')
+				if (mode !== 'light' && mode !== 'dark') mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+				document.documentElement.classList.toggle('dark', mode === 'dark')
+				document.documentElement.setAttribute('data-mode', mode)
+				document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', mode)
 			} catch {}
 		</script>
 	</head>
