@@ -1,6 +1,7 @@
 ---
-import { themesData } from '../data'
+import { getSupportedThemes } from '../lib/base-catalog.js'
 
+const themes = await getSupportedThemes()
 const isImageUrl = (url: string) => /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.test(url)
 const FALLBACK_PREVIEW = 'https://sudo-adduser-jordan.github.io/bucket.png'
 ---
@@ -9,7 +10,7 @@ const FALLBACK_PREVIEW = 'https://sudo-adduser-jordan.github.io/bucket.png'
 	<h2 id='themes-heading' class='mb-5 text-center text-2xl font-semibold text-(--color-text)'>Available Window .themes</h2>
 	<ul id='themesContainer' class='grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
 		{
-			themesData.map(theme => {
+			themes.map(theme => {
 				return (
 					<li class='search-item'>
 						<article class='group relative flex h-full flex-col gap-4 rounded-lg bg-(--color-surface) p-6 text-(--color-text) shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl'>
@@ -22,7 +23,7 @@ const FALLBACK_PREVIEW = 'https://sudo-adduser-jordan.github.io/bucket.png'
 								<img class={(theme.preview && isImageUrl(theme.preview) ? 'h-full w-full object-cover' : 'h-full w-full object-contain p-4') + ' transition-transform duration-300 group-hover:scale-105'} src={theme.preview && isImageUrl(theme.preview) ? theme.preview : FALLBACK_PREVIEW} alt={theme.preview && isImageUrl(theme.preview) ? `${theme.id} theme preview` : `${theme.id} preview unavailable`} width='640' height='360' loading='lazy' data-fallback-src={FALLBACK_PREVIEW} />
 							</div>
 
-							<a target='_blank' rel='noopener noreferrer' href={theme.link} class='absolute inset-0 rounded-lg' aria-label={`Package details for ${theme.id}`}></a>
+							<a target='_blank' rel='noopener noreferrer' href={theme.link} class='absolute inset-0 rounded-lg' aria-label={`Package details for ${theme.id}`} />
 						</article>
 						<span class='hidden'>{theme.tags}</span>
 					</li>

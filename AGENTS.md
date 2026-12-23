@@ -10,18 +10,19 @@ Static marketing/docs site for linuxthemes: Astro 5 + Tailwind CSS 4
 
 ## Commands
 
-| Task | Command |
-|---|---|
-| Dev server | `npm run dev` |
+| Task             | Command                                                                |
+| ---------------- | ---------------------------------------------------------------------- |
+| Dev server       | `npm run dev`                                                          |
 | Production build | `npm run build` (requires network; config files fetched at build time) |
-| Preview build | `npm run preview` |
-| Format | `npx prettier --write .` |
+| Preview build    | `npm run preview`                                                      |
+| Format           | `npx prettier --write .`                                               |
 
 No lint or typecheck script.
 
 ## Architecture
 
-- `src/data.js` — single source of truth: `themesData`, `iconData`, `programData`.
+- `src/data.js` — metadata for themes, icons, and programs.
+- `src/lib/base-catalog.js` — build-time fetches the `programs` and `themes` lists from `linuxthemes/base` and filters `src/data.js` to the listed IDs in remote order.
 - `src/pages/programs/[id].astro` — program detail page; composes `Details.astro` and `FilePreview.astro`.
 - `src/components/FilePreview.astro` — fetches program config files from `linuxthemes/base` at build time; falls back to `CONTRIBUTING.md` when missing or failed.
 - Themes: `public/styles/<theme>.css` defines `--color-*` variables (`:root` light, `.dark` overrides); `src/components/Navbar.astro` swaps the stylesheet, toggles `.dark`, and maps themes to expressive-code themes in `astro.config.mjs`.
@@ -34,14 +35,15 @@ No lint or typecheck script.
 
 ## External References
 
-| Need | File |
-|---|---|
-| Formatting rules | `.prettierrc` |
+| Need                | File                           |
+| ------------------- | ------------------------------ |
+| Formatting rules    | `.prettierrc`                  |
 | Deployment workflow | `.github/workflows/deploy.yml` |
 
 ## Commit Attribution
 
 AI commits MUST include:
+
 ```
 Co-Authored-By: (the agent's name and attribution byline)
 ```
