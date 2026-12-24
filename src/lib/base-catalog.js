@@ -10,6 +10,9 @@ async function fetchList(name) {
       name,
       (async () => {
         const response = await fetch(`${RAW_BASE}/${name}`);
+        if (response.status === 404) {
+          return null;
+        }
         if (!response.ok) {
           throw new Error(
             `Unable to fetch ${name} list from linuxthemes/base (${response.status})`,
@@ -36,11 +39,12 @@ function selectById(ids, entries, label) {
 }
 
 export async function getSupportedPrograms() {
-  const ids = await fetchList("programs");
+  const ids =
+    (await fetchList("programs")) ?? programData.map((entry) => entry.id);
   return selectById(ids, programData, "program");
 }
 
 export async function getSupportedThemes() {
-  const ids = await fetchList("themes");
+  const ids = (await fetchList("themes")) ?? themesData.map((entry) => entry.id);
   return selectById(ids, themesData, "theme");
 }
